@@ -1,9 +1,10 @@
-[gd_scene load_steps=13 format=3 uid="uid://80xrvgmvahkm"]
+[gd_scene load_steps=14 format=3 uid="uid://80xrvgmvahkm"]
 
 [ext_resource type="PackedScene" uid="uid://8e85rgwbimuw" path="res://assets/scenes/player.tscn" id="1_2aqsx"]
 [ext_resource type="Script" path="res://scripts/playground.gd" id="1_wb80t"]
 [ext_resource type="Texture2D" uid="uid://bmyunr5jedfuy" path="res://textures/m64Grass.jpg" id="2_bb7ib"]
 [ext_resource type="Texture2D" uid="uid://4djdcf76nr7q" path="res://assets/art/m64Sky.jpg" id="3_34meo"]
+[ext_resource type="PackedScene" uid="uid://c02u0ya32n1sb" path="res://menus/pause_menu.tscn" id="5_ara1x"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jba4e"]
 albedo_texture = ExtResource("2_bb7ib")
@@ -71,3 +72,6 @@ transform = Transform3D(-0.225408, 0.414677, -0.881609, 0.102719, 0.909968, 0.40
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 environment = SubResource("Environment_r486k")
+
+[node name="pauseMenu" parent="." instance=ExtResource("5_ara1x")]
+visible = false

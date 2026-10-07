@@ -1,8 +1,9 @@
-[gd_scene load_steps=5 format=3 uid="uid://mi8iouywc20v"]
+[gd_scene load_steps=6 format=3 uid="uid://mi8iouywc20v"]
 
 [ext_resource type="Script" path="res://scripts/menu_backing.gd" id="1_7b2r7"]
 [ext_resource type="PackedScene" uid="uid://dcak14nlj274r" path="res://blenderImports/arena.blend" id="2_vlp3b"]
 [ext_resource type="PackedScene" uid="uid://dpj6vpn0lj5vy" path="res://menus/main_menu.tscn" id="3_ga8vm"]
+[ext_resource type="PackedScene" uid="uid://vlwgyqvvislu" path="res://menus/options_menu.tscn" id="4_2d4vm"]
 
 [sub_resource type="Environment" id="Environment_4s8aa"]
 background_mode = 1
@@ -24,3 +25,6 @@ transform = Transform3D(0.535679, 0.844421, 0, -0.844421, 0.535679, 0, 0, 0, 1, 
 environment = SubResource("Environment_4s8aa")
 
 [node name="mainMenu" parent="." instance=ExtResource("3_ga8vm")]
+
+[node name="options_menu" parent="." instance=ExtResource("4_2d4vm")]
+visible = false

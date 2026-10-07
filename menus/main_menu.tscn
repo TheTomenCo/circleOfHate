@@ -22,19 +22,28 @@ offset_bottom = 40.0
 
 [node name="start" type="Button" parent="buttonManager"]
 layout_mode = 0
-offset_left = 238.0
-offset_top = 286.0
-offset_right = 246.0
-offset_bottom = 294.0
+offset_left = 508.0
+offset_top = 243.0
+offset_right = 614.0
+offset_bottom = 274.0
 text = "START GAME"
 
 [node name="quit" type="Button" parent="buttonManager"]
 layout_mode = 0
-offset_left = 826.0
-offset_top = 273.0
-offset_right = 873.0
-offset_bottom = 304.0
+offset_left = 538.0
+offset_top = 321.0
+offset_right = 585.0
+offset_bottom = 352.0
 text = "QUIT"
+
+[node name="options" type="Button" parent="buttonManager"]
+layout_mode = 0
+offset_left = 529.0
+offset_top = 409.0
+offset_right = 608.0
+offset_bottom = 440.0
+text = "OPTIONS"
 
 [connection signal="pressed" from="buttonManager/start" to="." method="_on_start_pressed"]
 [connection signal="pressed" from="buttonManager/quit" to="." method="_on_quit_pressed"]
+[connection signal="pressed" from="buttonManager/options" to="." method="_on_options_pressed"]

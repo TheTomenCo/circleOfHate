@@ -1,20 +1,5 @@
 extends CanvasLayer
 
-#func _pause():
-	#if Input.is_action_just_pressed("pause") and get_tree().paused == false:
-		#$".".visible = true
-		#get_tree().paused = true
-	#if Input.is_action_just_pressed("pause") and get_tree().paused == true:
-		#$".".visible = false
-		#get_tree().paused = false
-#
-#
-#func _on_resume_pressed() -> void:
-	#pass # Replace with function body.
-#
-#func _on_quit_pressed() -> void:
-	#pass # Replace with function body.
-
 func _ready() -> void:
 	visible = false
 	get_tree().paused = false

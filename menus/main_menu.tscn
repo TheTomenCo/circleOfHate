@@ -38,9 +38,9 @@ text = "QUIT"
 
 [node name="options" type="Button" parent="buttonManager"]
 layout_mode = 0
-offset_left = 529.0
+offset_left = 525.0
 offset_top = 409.0
-offset_right = 608.0
+offset_right = 604.0
 offset_bottom = 440.0
 text = "OPTIONS"
 

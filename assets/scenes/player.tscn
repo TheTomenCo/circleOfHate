@@ -1,20 +1,20 @@
 [gd_scene load_steps=4 format=3 uid="uid://8e85rgwbimuw"]
 
-[ext_resource type="Script" path="res://assets/scenes/movement.gd" id="1_iv6of"]
-
-[sub_resource type="CapsuleMesh" id="CapsuleMesh_jyr5i"]
+[ext_resource type="Script" path="res://scripts/movement.gd" id="1_iv6of"]
+[ext_resource type="Texture2D" uid="uid://deapcqajgcmqf" path="res://assets/art/greg head.jpg" id="2_iao7q"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_w52n1"]
 height = 40.0
 
-[node name="Node3D" type="CharacterBody2D"]
+[node name="player" type="CharacterBody2D"]
 script = ExtResource("1_iv6of")
 
-[node name="MeshInstance2D" type="MeshInstance2D" parent="."]
-scale = Vector2(20, 20)
-mesh = SubResource("CapsuleMesh_jyr5i")
+[node name="MeshInstance2D" type="Sprite2D" parent="."]
+scale = Vector2(0.03, 0.03)
+texture = ExtResource("2_iao7q")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 shape = SubResource("CapsuleShape2D_w52n1")
 
 [node name="Camera2D" type="Camera2D" parent="."]
+zoom = Vector2(2, 2)

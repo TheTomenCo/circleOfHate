@@ -1,3 +1,36 @@
-[gd_scene format=3 uid="uid://15fo5jvnxwqa"]
+[gd_scene load_steps=4 format=3 uid="uid://15fo5jvnxwqa"]
 
-[node name="theArena" type="Node3D"]
+[ext_resource type="PackedScene" uid="uid://8e85rgwbimuw" path="res://assets/scenes/player.tscn" id="1_cx4vv"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_r0h0x"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_b4hbg"]
+
+[node name="theArena" type="Node2D"]
+
+[node name="refBox" type="Node2D" parent="."]
+position = Vector2(173, 359)
+
+[node name="StaticBody2D" type="StaticBody2D" parent="refBox"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="refBox/StaticBody2D"]
+shape = SubResource("RectangleShape2D_r0h0x")
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="refBox/StaticBody2D"]
+scale = Vector2(20, 20)
+mesh = SubResource("BoxMesh_b4hbg")
+
+[node name="border" type="Node2D" parent="."]
+position = Vector2(4, 2)
+scale = Vector2(31.53, 31.53)
+
+[node name="StaticBody2D" type="StaticBody2D" parent="border"]
+
+[node name="CollisionShape2D" type="CollisionPolygon2D" parent="border/StaticBody2D"]
+position = Vector2(-13.9232, -9.22931)
+scale = Vector2(1.58925, 1.69395)
+build_mode = 1
+polygon = PackedVector2Array(31.2084, 16.3971, 30.9229, -1.58579, 19.5052, -6.85062, 9.16587, -1.45893, 9.00729, 14.5576, 8.817, 30.4472, 19.5052, 37.5833, 31.2084, 29.5274)
+
+[node name="player" parent="." instance=ExtResource("1_cx4vv")]
+position = Vector2(547, 446)

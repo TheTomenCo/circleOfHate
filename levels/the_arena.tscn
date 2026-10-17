@@ -1,12 +1,15 @@
-[gd_scene load_steps=4 format=3 uid="uid://15fo5jvnxwqa"]
+[gd_scene load_steps=6 format=3 uid="uid://15fo5jvnxwqa"]
 
 [ext_resource type="PackedScene" uid="uid://8e85rgwbimuw" path="res://assets/scenes/player.tscn" id="1_cx4vv"]
+[ext_resource type="Script" path="res://scripts/the_arena.gd" id="1_pvthl"]
+[ext_resource type="PackedScene" uid="uid://c02u0ya32n1sb" path="res://menus/pause_menu.tscn" id="3_6b0kf"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_r0h0x"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_b4hbg"]
 
 [node name="theArena" type="Node2D"]
+script = ExtResource("1_pvthl")
 
 [node name="refBox" type="Node2D" parent="."]
 position = Vector2(173, 359)
@@ -34,3 +37,5 @@ polygon = PackedVector2Array(31.2084, 16.3971, 30.9229, -1.58579, 19.5052, -6.85
 
 [node name="player" parent="." instance=ExtResource("1_cx4vv")]
 position = Vector2(547, 446)
+
+[node name="pauseMenu" parent="." instance=ExtResource("3_6b0kf")]

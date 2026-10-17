@@ -1,7 +1,43 @@
-[gd_scene load_steps=4 format=3 uid="uid://8e85rgwbimuw"]
+[gd_scene load_steps=9 format=3 uid="uid://8e85rgwbimuw"]
 
 [ext_resource type="Script" path="res://scripts/movement.gd" id="1_iv6of"]
-[ext_resource type="Texture2D" uid="uid://deapcqajgcmqf" path="res://assets/art/greg head.jpg" id="2_iao7q"]
+[ext_resource type="Texture2D" uid="uid://ch2yxw7ai6nm2" path="res://assets/art/characters/archer/archer_run_forward.png" id="2_qllih"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mopbf"]
+atlas = ExtResource("2_qllih")
+region = Rect2(0, 0, 320, 320)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_b4ghb"]
+atlas = ExtResource("2_qllih")
+region = Rect2(320, 0, 320, 320)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pr0b8"]
+atlas = ExtResource("2_qllih")
+region = Rect2(640, 0, 320, 320)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jgost"]
+atlas = ExtResource("2_qllih")
+region = Rect2(960, 0, 320, 320)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_pviv1"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mopbf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_b4ghb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pr0b8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jgost")
+}],
+"loop": true,
+"name": &"default",
+"speed": 12.0
+}]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_w52n1"]
 height = 40.0
@@ -9,9 +45,11 @@ height = 40.0
 [node name="player" type="CharacterBody2D"]
 script = ExtResource("1_iv6of")
 
-[node name="MeshInstance2D" type="Sprite2D" parent="."]
+[node name="MeshInstance2D" type="AnimatedSprite2D" parent="."]
 scale = Vector2(0.03, 0.03)
-texture = ExtResource("2_iao7q")
+sprite_frames = SubResource("SpriteFrames_pviv1")
+frame = 1
+frame_progress = 0.477992
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 shape = SubResource("CapsuleShape2D_w52n1")

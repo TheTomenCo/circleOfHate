@@ -1,8 +1,9 @@
-[gd_scene load_steps=6 format=3 uid="uid://15fo5jvnxwqa"]
+[gd_scene load_steps=7 format=3 uid="uid://15fo5jvnxwqa"]
 
 [ext_resource type="PackedScene" uid="uid://8e85rgwbimuw" path="res://assets/scenes/player.tscn" id="1_cx4vv"]
 [ext_resource type="Script" path="res://scripts/the_arena.gd" id="1_pvthl"]
 [ext_resource type="PackedScene" uid="uid://c02u0ya32n1sb" path="res://menus/pause_menu.tscn" id="3_6b0kf"]
+[ext_resource type="AudioStream" uid="uid://r3w55rftr7iw" path="res://assets/audio/SwordSFX.mp3" id="4_jpsox"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_r0h0x"]
 
@@ -39,3 +40,6 @@ polygon = PackedVector2Array(31.1741, 15.1965, 31.172, -1.59145, 20.156, -6.8338
 position = Vector2(547, 446)
 
 [node name="pauseMenu" parent="." instance=ExtResource("3_6b0kf")]
+
+[node name="swordDraw" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("4_jpsox")

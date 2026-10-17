@@ -39,20 +39,19 @@ animations = [{
 "speed": 12.0
 }]
 
-[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_w52n1"]
-height = 40.0
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pn4r8"]
+size = Vector2(108, 167)
 
 [node name="player" type="CharacterBody2D"]
 script = ExtResource("1_iv6of")
 
-[node name="MeshInstance2D" type="AnimatedSprite2D" parent="."]
-scale = Vector2(0.03, 0.03)
+[node name="animationSprite" type="AnimatedSprite2D" parent="."]
+scale = Vector2(0.5, 0.5)
 sprite_frames = SubResource("SpriteFrames_pviv1")
-frame = 1
-frame_progress = 0.477992
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-shape = SubResource("CapsuleShape2D_w52n1")
+position = Vector2(0, 8.5)
+scale = Vector2(0.5, 0.5)
+shape = SubResource("RectangleShape2D_pn4r8")
 
 [node name="Camera2D" type="Camera2D" parent="."]
-zoom = Vector2(2, 2)

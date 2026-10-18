@@ -37,7 +37,7 @@ build_mode = 1
 polygon = PackedVector2Array(31.1741, 15.1965, 31.172, -1.59145, 20.156, -6.83389, 9.00028, -1.53305, 9.00729, 14.5576, 9.00028, 30.1102, 20.1289, 37.4183, 31.172, 30.0879)
 
 [node name="player" parent="." instance=ExtResource("1_cx4vv")]
-position = Vector2(547, 446)
+position = Vector2(279, 367)
 
 [node name="pauseMenu" parent="." instance=ExtResource("3_6b0kf")]
 

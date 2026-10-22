@@ -43,3 +43,15 @@ position = Vector2(279, 367)
 
 [node name="swordDraw" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("4_jpsox")
+
+[node name="refBox2" type="Node2D" parent="."]
+position = Vector2(386, 361)
+
+[node name="StaticBody2D" type="StaticBody2D" parent="refBox2"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="refBox2/StaticBody2D"]
+shape = SubResource("RectangleShape2D_r0h0x")
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="refBox2/StaticBody2D"]
+scale = Vector2(20, 20)
+mesh = SubResource("BoxMesh_b4hbg")

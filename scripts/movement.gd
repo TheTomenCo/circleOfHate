@@ -4,10 +4,25 @@ const SPEED = 300.0
 const JUMP_VELOCITY = -400.0
 
 func _ready() -> void:
-	$animationSprite.play()
+	$playerAnimation.play()
 
 func _physics_process(delta: float) -> void:
+	#get direction as a 2D vector (Vector2()) from project settings input names
 	var direction := Input.get_vector("left", "right", "forward", "backward")
+	#for each main direction, play the alt player animation for said direction
+	#in GDscript, a switch case becomes a match case. syntax on the docs.
+	match direction:
+		Vector2(-1,0):
+			$playerAnimation.animation = "leftWalk"
+		Vector2(1,0):
+			$playerAnimation.animation = "rightWalk"
+		Vector2(0,1):
+			$playerAnimation.animation = "backWalk"
+		Vector2(0,-1):
+			$playerAnimation.animation = "default"
+		_: #"_:" acts as a default value when no others are met.
+			$playerAnimation.animation = "default"
+	
 	if direction:
 		velocity = direction * SPEED
 	else:

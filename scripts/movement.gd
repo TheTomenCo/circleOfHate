@@ -12,18 +12,25 @@ func _physics_process(delta: float) -> void:
 	#for each main direction, play the alt player animation for said direction
 	#in GDscript, a switch case becomes a match case. syntax on the docs.
 	match direction:
+		Vector2(0,0):
+			$playerAnimation.pause()
 		Vector2(-1,0):
 			$playerAnimation.animation = "leftWalk"
 		Vector2(1,0):
 			$playerAnimation.animation = "rightWalk"
-		Vector2(0,1):
-			$playerAnimation.animation = "backWalk"
 		Vector2(0,-1):
+			$playerAnimation.animation = "backWalk"
+		Vector2(0,1):
 			$playerAnimation.animation = "default"
-		_: #"_:" acts as a default value when no others are met.
-			$playerAnimation.animation = "default"
-	
+		#_: #"_:" acts as a default value when no others are met.
+			#$playerAnimation.animation = "default"
+	if (direction < Vector2(-1,-1) and (direction > Vector2(-0.8,-0.8))): #bug: going from looking up to walking left and up; doesnt change animation to leftWalk
+		$playerAnimation.animation = "leftWalk"
+	if (direction > Vector2(0.5,-0.8) and direction < Vector2(1,-0.6)):
+		$playerAnimation.animation = "rightWalk"
+	print_debug(direction)
 	if direction:
+		$playerAnimation.play()
 		velocity = direction * SPEED
 	else:
 		velocity.x = move_toward(velocity.x, 0, SPEED)

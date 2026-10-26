@@ -1,0 +1,20 @@
+[gd_scene load_steps=4 format=3 uid="uid://86ouoeqjq8uf"]
+
+[ext_resource type="Texture2D" uid="uid://c7mwm8vgh7yvt" path="res://assets/art/weapons/Sword.png" id="1_i8lxm"]
+[ext_resource type="Script" path="res://scripts/sword_pickup.gd" id="2_nsrt7"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_h0af7"]
+radius = 216.749
+
+[node name="swordPickup" type="Sprite2D"]
+rotation = -0.785398
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("1_i8lxm")
+script = ExtResource("2_nsrt7")
+
+[node name="pickupRange" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="pickupRange"]
+shape = SubResource("CircleShape2D_h0af7")
+
+[connection signal="body_entered" from="pickupRange" to="." method="_on_pickup_range_body_entered"]

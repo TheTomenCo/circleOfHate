@@ -1,0 +1,20 @@
+[gd_scene load_steps=4 format=3 uid="uid://dt7vp2dgg6kxw"]
+
+[ext_resource type="Texture2D" uid="uid://d3owppa2j8s4v" path="res://assets/art/weapons/Mace.png" id="1_6ciur"]
+[ext_resource type="Script" path="res://scripts/mace_pickup.gd" id="2_1ybvj"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ivyct"]
+radius = 227.669
+
+[node name="macePickup" type="Sprite2D"]
+rotation = -0.785398
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("1_6ciur")
+script = ExtResource("2_1ybvj")
+
+[node name="pickupRange" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="pickupRange"]
+shape = SubResource("CircleShape2D_ivyct")
+
+[connection signal="body_entered" from="pickupRange" to="." method="_on_pickup_range_body_entered"]

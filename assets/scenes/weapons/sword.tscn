@@ -1,0 +1,7 @@
+[gd_scene load_steps=2 format=3 uid="uid://byf5saels78kk"]
+
+[ext_resource type="Texture2D" uid="uid://c7mwm8vgh7yvt" path="res://assets/art/weapons/Sword.png" id="1_04igr"]
+
+[node name="sword" type="Sprite2D"]
+rotation = -0.785398
+texture = ExtResource("1_04igr")

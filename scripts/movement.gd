@@ -8,7 +8,6 @@ func _ready() -> void:
 	$playerAnimation.play()
 
 func _physics_process(delta: float) -> void:
-	print_debug(MacePickup.macePickedUp)
 	if MacePickup.macePickedUp:
 		$activeWeapon/mace.visible = true
 		$activeWeapon/bow.visible = false

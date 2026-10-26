@@ -19,6 +19,12 @@ run/main_scene="res://levels/the_arena.tscn"
 config/features=PackedStringArray("4.3", "Forward Plus")
 config/icon="res://icon.svg"
 
+[autoload]
+
+BowPickup="*res://scripts/bow_pickup.gd"
+MacePickup="*res://scripts/mace_pickup.gd"
+SwordPickup="*res://scripts/sword_pickup.gd"
+
 [input]
 
 jump={

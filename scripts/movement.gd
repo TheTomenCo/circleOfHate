@@ -8,6 +8,19 @@ func _ready() -> void:
 	$playerAnimation.play()
 
 func _physics_process(delta: float) -> void:
+	print_debug(MacePickup.macePickedUp)
+	if MacePickup.macePickedUp:
+		$activeWeapon/mace.visible = true
+		$activeWeapon/bow.visible = false
+		$activeWeapon/sword.visible = false
+	if  SwordPickup.swordPickedUp:
+		$activeWeapon/sword.visible = true
+		$activeWeapon/bow.visible = false
+		$activeWeapon/mace.visible = false
+	if BowPickup.bowPickedUp:
+		$activeWeapon/bow.visible = true
+		$activeWeapon/mace.visible = false
+		$activeWeapon/sword.visible = false
 	#get direction as a 2D vector (Vector2()) from project settings input names
 	var direction := Input.get_vector("left", "right", "forward", "backward")
 	#for each main direction, play the alt player animation for said direction

@@ -1,5 +1,6 @@
 extends Sprite2D
 
+var bowPickedUp = false
 var i = 0
 var bobRange = 100
 var atTop = false
@@ -24,5 +25,6 @@ func _process(delta: float) -> void:
 
 
 func _on_pickup_range_body_entered(body: Node2D) -> void:
+	BowPickup.bowPickedUp = true
 	$".".visible = false
 	print_debug("bow pickup triggered")

@@ -1,12 +1,13 @@
 extends Sprite2D
 
+@onready var macePickedUp = false
 var i = 0
 var bobRange = 100
 var atTop = false
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	pass # Replace with function body.
+	pass
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -24,5 +25,6 @@ func _process(delta: float) -> void:
 
 
 func _on_pickup_range_body_entered(body: Node2D) -> void:
+	MacePickup.macePickedUp = true
 	$".".visible = false
 	print_debug("mace pickup triggered")

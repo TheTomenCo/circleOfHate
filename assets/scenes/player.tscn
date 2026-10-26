@@ -165,19 +165,21 @@ shape = SubResource("RectangleShape2D_pn4r8")
 [node name="Camera2D" type="Camera2D" parent="."]
 
 [node name="activeWeapon" type="Node2D" parent="."]
-visible = false
 
 [node name="mace" parent="activeWeapon" instance=ExtResource("6_cms7o")]
+visible = false
 position = Vector2(-4.29153e-06, -117)
 scale = Vector2(0.276323, 0.280928)
 script = ExtResource("7_o3v33")
 
 [node name="bow" parent="activeWeapon" instance=ExtResource("7_3bul3")]
+visible = false
 position = Vector2(8.52346e-06, -78)
 scale = Vector2(0.20694, 0.206081)
 script = ExtResource("9_my15d")
 
 [node name="sword" parent="activeWeapon" instance=ExtResource("8_fxyyb")]
+visible = false
 position = Vector2(1.00001, -114)
 scale = Vector2(0.259087, 0.259086)
 script = ExtResource("11_ptt6d")

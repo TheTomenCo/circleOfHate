@@ -3,10 +3,24 @@ extends CharacterBody2D
 const SPEED = 300.0
 const JUMP_VELOCITY = -400.0
 
+
 func _ready() -> void:
 	$playerAnimation.play()
 
 func _physics_process(delta: float) -> void:
+	print_debug(MacePickup.macePickedUp)
+	if MacePickup.macePickedUp:
+		$activeWeapon/mace.visible = true
+		$activeWeapon/bow.visible = false
+		$activeWeapon/sword.visible = false
+	if  SwordPickup.swordPickedUp:
+		$activeWeapon/sword.visible = true
+		$activeWeapon/bow.visible = false
+		$activeWeapon/mace.visible = false
+	if BowPickup.bowPickedUp:
+		$activeWeapon/bow.visible = true
+		$activeWeapon/mace.visible = false
+		$activeWeapon/sword.visible = false
 	#get direction as a 2D vector (Vector2()) from project settings input names
 	var direction := Input.get_vector("left", "right", "forward", "backward")
 	#for each main direction, play the alt player animation for said direction
@@ -28,7 +42,7 @@ func _physics_process(delta: float) -> void:
 		$playerAnimation.animation = "leftWalk"
 	if (direction > Vector2(0.5,-0.8) and direction < Vector2(1,-0.6)):
 		$playerAnimation.animation = "rightWalk"
-	print_debug(direction)
+	#print_debug(direction)      ##test for viewing direction Vector for doing animations
 	if direction:
 		$playerAnimation.play()
 		velocity = direction * SPEED

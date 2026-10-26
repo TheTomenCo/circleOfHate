@@ -1,0 +1,7 @@
+[gd_scene load_steps=2 format=3 uid="uid://b0u7bxusil07t"]
+
+[ext_resource type="Texture2D" uid="uid://b57blc0tmi30d" path="res://assets/art/weapons/Bow.png" id="1_ln33j"]
+
+[node name="bow" type="Sprite2D"]
+rotation = -0.785398
+texture = ExtResource("1_ln33j")

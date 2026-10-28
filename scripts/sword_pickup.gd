@@ -1,6 +1,7 @@
 extends Sprite2D
 
 var swordPickedUp = false
+var swordEQ = false
 var i = 0
 var bobRange = 100
 var atTop = false

@@ -7,6 +7,7 @@ const JUMP_VELOCITY = -400.0
 func _ready() -> void:
 	$playerAnimation.play()
 
+
 func _physics_process(delta: float) -> void:
 	#variables read from the global script [weapon]_pickup.gd
 	#could be better done with a switch case and default of all !visible

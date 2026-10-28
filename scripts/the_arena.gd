@@ -1,12 +1,11 @@
 extends Node2D
 
-var swordEQ = false
 
 func _ready() -> void:
 	pass
 
 
 func _process(delta: float) -> void:
-	if SwordPickup.swordPickedUp and !swordEQ:
+	if SwordPickup.swordPickedUp and !SwordPickup.swordEQ:
 		$swordDraw.play()
-		swordEQ = true
+		SwordPickup.swordEQ = true

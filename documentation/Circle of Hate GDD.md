@@ -57,4 +57,4 @@ Diverse combat, the player has to make even more choices than all of the AIs com
 Weapon variety, the difference in weapons available to the player at a given time really changes how the game is played with more defensive, offensive or ranged play styles depending on the challenge ahead.
 
 ## **Game Flowchart:**  
-![flowchart](/home/_tomentose/Pictures/Screenshots/Screenshot_20261027_164428.png)
+![flowchart](res://documentation/Screenshot_20261027_164428.png)

@@ -1,6 +1,6 @@
 extends Sprite2D
 
-@onready var macePickedUp = false
+var macePickedUp = false
 var i = 0
 var bobRange = 100
 var atTop = false

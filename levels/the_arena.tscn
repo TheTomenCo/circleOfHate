@@ -1,16 +1,17 @@
-[gd_scene load_steps=10 format=3 uid="uid://15fo5jvnxwqa"]
+[gd_scene load_steps=9 format=3 uid="uid://15fo5jvnxwqa"]
 
 [ext_resource type="PackedScene" uid="uid://8e85rgwbimuw" path="res://assets/scenes/player.tscn" id="1_cx4vv"]
 [ext_resource type="Script" path="res://scripts/the_arena.gd" id="1_pvthl"]
 [ext_resource type="PackedScene" uid="uid://c02u0ya32n1sb" path="res://menus/pause_menu.tscn" id="3_6b0kf"]
 [ext_resource type="AudioStream" uid="uid://r3w55rftr7iw" path="res://assets/audio/SwordSFX.mp3" id="4_jpsox"]
-[ext_resource type="PackedScene" uid="uid://cs3ok6bjuxtdq" path="res://assets/scenes/weapons/pickup-version/bowPickup.tscn" id="5_l5na7"]
-[ext_resource type="PackedScene" uid="uid://dt7vp2dgg6kxw" path="res://assets/scenes/weapons/pickup-version/macePickup.tscn" id="6_q5mct"]
-[ext_resource type="PackedScene" uid="uid://86ouoeqjq8uf" path="res://assets/scenes/weapons/pickup-version/swordPickup.tscn" id="7_6f5tb"]
+[ext_resource type="PackedScene" uid="uid://ba2om44ot3o1o" path="res://assets/AI/pickup_generator.tscn" id="5_acwi0"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_r0h0x"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_b4hbg"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_15e3x"]
+size = Vector2(1392, 1911)
 
 [node name="theArena" type="Node2D"]
 script = ExtResource("1_pvthl")
@@ -59,11 +60,11 @@ shape = SubResource("RectangleShape2D_r0h0x")
 scale = Vector2(20, 20)
 mesh = SubResource("BoxMesh_b4hbg")
 
-[node name="bowPickup" parent="." instance=ExtResource("5_l5na7")]
-position = Vector2(267, 73)
+[node name="pickupGenerator" parent="." instance=ExtResource("5_acwi0")]
+position = Vector2(266, 549)
 
-[node name="macePickup" parent="." instance=ExtResource("6_q5mct")]
-position = Vector2(494, 616)
+[node name="enemySpawnRange" type="Area2D" parent="."]
 
-[node name="swordPickup" parent="." instance=ExtResource("7_6f5tb")]
-position = Vector2(14, 673)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="enemySpawnRange"]
+position = Vector2(594, 476)
+shape = SubResource("RectangleShape2D_15e3x")

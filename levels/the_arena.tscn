@@ -1,17 +1,28 @@
-[gd_scene load_steps=9 format=3 uid="uid://15fo5jvnxwqa"]
+[gd_scene load_steps=14 format=3 uid="uid://15fo5jvnxwqa"]
 
 [ext_resource type="PackedScene" uid="uid://8e85rgwbimuw" path="res://assets/scenes/player.tscn" id="1_cx4vv"]
 [ext_resource type="Script" path="res://scripts/the_arena.gd" id="1_pvthl"]
 [ext_resource type="PackedScene" uid="uid://c02u0ya32n1sb" path="res://menus/pause_menu.tscn" id="3_6b0kf"]
 [ext_resource type="AudioStream" uid="uid://r3w55rftr7iw" path="res://assets/audio/SwordSFX.mp3" id="4_jpsox"]
 [ext_resource type="PackedScene" uid="uid://ba2om44ot3o1o" path="res://assets/AI/pickup_generator.tscn" id="5_acwi0"]
+[ext_resource type="Texture2D" uid="uid://cephxx7bm13l4" path="res://textures/wall.png" id="6_dxrac"]
+[ext_resource type="Script" path="res://levels/swordsman.gd" id="7_jwg5b"]
+[ext_resource type="Texture2D" uid="uid://bmyunr5jedfuy" path="res://textures/m64Grass.jpg" id="8_xmqpv"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_r0h0x"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_b4hbg"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_15e3x"]
-size = Vector2(1392, 1911)
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_e4wq3"]
+vertices = PackedVector2Array(1390, -600.531, 1390.99, 1508.44, 1004, 1151, 1004, 1055, 562, 1055, 489, 189, 489, 93, 603.977, -954.039, -190.047, -600.469, 47, 93, -207.953, 1513.34, 47, 189, 562, 1151, 603.898, 1998.28)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3), PackedInt32Array(0, 3, 4, 5, 6, 7), PackedInt32Array(8, 7, 6, 9), PackedInt32Array(10, 8, 9, 11), PackedInt32Array(12, 2, 1, 13, 10), PackedInt32Array(4, 12, 10, 11, 5)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(1400, -607, 1401, 1514, 604, 2010, -218, 1519, -200, -607, 604, -965)])
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_a4vks"]
+size = Vector2(422, 76)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6l3rr"]
+size = Vector2(120, 118)
 
 [node name="theArena" type="Node2D"]
 script = ExtResource("1_pvthl")
@@ -28,6 +39,33 @@ shape = SubResource("RectangleShape2D_r0h0x")
 scale = Vector2(20, 20)
 mesh = SubResource("BoxMesh_b4hbg")
 
+[node name="NavigationRegion2D" type="NavigationRegion2D" parent="."]
+navigation_polygon = SubResource("NavigationPolygon_e4wq3")
+
+[node name="Obstacles" type="Node2D" parent="NavigationRegion2D"]
+
+[node name="Wall1" type="StaticBody2D" parent="NavigationRegion2D/Obstacles"]
+
+[node name="Wall1_Texture" type="Sprite2D" parent="NavigationRegion2D/Obstacles/Wall1"]
+position = Vector2(270, 141)
+scale = Vector2(0.859375, 0.15625)
+texture = ExtResource("6_dxrac")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="NavigationRegion2D/Obstacles/Wall1"]
+position = Vector2(268, 141)
+shape = SubResource("RectangleShape2D_a4vks")
+
+[node name="Wall2" type="StaticBody2D" parent="NavigationRegion2D/Obstacles"]
+
+[node name="Wall2_Texture" type="Sprite2D" parent="NavigationRegion2D/Obstacles/Wall2"]
+position = Vector2(785, 1103)
+scale = Vector2(0.859375, 0.15625)
+texture = ExtResource("6_dxrac")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="NavigationRegion2D/Obstacles/Wall2"]
+position = Vector2(783, 1103)
+shape = SubResource("RectangleShape2D_a4vks")
+
 [node name="border" type="Node2D" parent="."]
 position = Vector2(4, 2)
 scale = Vector2(31.53, 31.53)
@@ -35,13 +73,27 @@ scale = Vector2(31.53, 31.53)
 [node name="StaticBody2D" type="StaticBody2D" parent="border"]
 
 [node name="CollisionShape2D" type="CollisionPolygon2D" parent="border/StaticBody2D"]
-position = Vector2(-27.1805, -16.0165)
+position = Vector2(-27.1171, -16.0165)
 scale = Vector2(2.27994, 2.13087)
 build_mode = 1
 polygon = PackedVector2Array(31.1741, 15.1965, 31.172, -1.59145, 20.156, -6.83389, 9.00028, -1.53305, 9.00729, 14.5576, 9.00028, 30.1102, 20.1289, 37.4183, 31.172, 30.0879)
 
-[node name="player" parent="." instance=ExtResource("1_cx4vv")]
+[node name="King" parent="." instance=ExtResource("1_cx4vv")]
 position = Vector2(279, 367)
+
+[node name="Swordsman" type="CharacterBody2D" parent="."]
+script = ExtResource("7_jwg5b")
+
+[node name="Sprite2D" type="Sprite2D" parent="Swordsman"]
+position = Vector2(722.625, 329.625)
+scale = Vector2(0.261186, 0.261186)
+texture = ExtResource("8_xmqpv")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Swordsman"]
+position = Vector2(723, 329)
+shape = SubResource("RectangleShape2D_6l3rr")
+
+[node name="NavigationAgent2D" type="NavigationAgent2D" parent="Swordsman"]
 
 [node name="pauseMenu" parent="." instance=ExtResource("3_6b0kf")]
 
@@ -62,9 +114,3 @@ mesh = SubResource("BoxMesh_b4hbg")
 
 [node name="pickupGenerator" parent="." instance=ExtResource("5_acwi0")]
 position = Vector2(266, 549)
-
-[node name="enemySpawnRange" type="Area2D" parent="."]
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="enemySpawnRange"]
-position = Vector2(594, 476)
-shape = SubResource("RectangleShape2D_15e3x")

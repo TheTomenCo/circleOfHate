@@ -22,5 +22,5 @@ func _process(delta: float) -> void:
 		add_child(sPickup)
 	#TEST list - un-comment to verify outputs
 	#print_debug(GlobalBoard.recentPickUp)
-	#print_debug($nonRecentEvent.time_left)
+	#print_debug($spawnTimer.time_left)
 	#print_debug(GlobalBoard.i)

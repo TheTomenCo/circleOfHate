@@ -2,7 +2,7 @@
 
 ### GlobalBoard
 The GlobalBoard (`global_board.gd`) is a script separate from everything that just contains
-a hug pile of variables. These variables can be read and written to
+a huge pile of variables. These variables can be read and written to
 from any other script by refencing it like a class:
 
 `GlobalBoard.[variableName]`
@@ -65,7 +65,7 @@ if BowPickup.bowPickedUp:
 ## Documenting
 
 ### Flowcharts
-Use `Draw.io` to make a flowchart.
+Use [Draw.io](https://app.diagrams.net/) to make a flowchart.
 The syntax for a flowchart is as such:
 - circle/rounded rectangle:
 	start/end nodes

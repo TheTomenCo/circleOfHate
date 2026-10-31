@@ -15,6 +15,6 @@ func _physics_process(delta: float) -> void:
 			GlobalBoard.playerSafe = false
 	#TEST
 	#un-comment to see when player is safe
-	#print_debug(GlobalBoard.playerSafe)
+	print_debug(GlobalBoard.playerSafe)
 
 	move_and_slide()

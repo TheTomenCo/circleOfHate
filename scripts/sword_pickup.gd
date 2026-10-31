@@ -27,5 +27,6 @@ func _process(delta: float) -> void:
 
 func _on_pickup_range_body_entered(body: Node2D) -> void:
 	SwordPickup.swordPickedUp = true
-	$".".visible = false
+	GlobalBoard.recentPickUp = true
+	$".".queue_free()
 	print_debug("sword pickup triggered")

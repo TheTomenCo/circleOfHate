@@ -24,6 +24,7 @@ config/icon="res://icon.svg"
 BowPickup="*res://scripts/bow_pickup.gd"
 MacePickup="*res://scripts/mace_pickup.gd"
 SwordPickup="*res://scripts/sword_pickup.gd"
+GlobalBoard="*res://global_board.gd"
 
 [input]
 

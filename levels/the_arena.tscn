@@ -59,5 +59,3 @@ mesh = SubResource("BoxMesh_b4hbg")
 
 [node name="pickupGenerator" parent="." instance=ExtResource("5_acwi0")]
 position = Vector2(266, 549)
-
-[node name="Area2D" type="Area2D" parent="."]

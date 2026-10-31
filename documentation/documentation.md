@@ -1,3 +1,67 @@
+## Code
+
+### GlobalBoard
+The GlobalBoard (`global_board.gd`) is a script separate from everything that just contains
+a hug pile of variables. These variables can be read and written to
+from any other script by refencing it like a class:
+
+`GlobalBoard.[variableName]`
+
+The GlobalBoard is super useful for connecting AI features to the player.
+Examples:
+
+```GDscript
+#Swordsman script
+if global_position.distance_to(player_pos) < GlobalBoard.playerSafeDistance:
+	GlobalBoard.playerSafe = true
+else:
+	GlobalBoard.playerSafe = false
+```
+
+```GDscript
+#pickup generator script
+func _process(delta: float) -> void:
+	if GlobalBoard.recentPickUp == true:
+		if GlobalBoard.i < recentWeaponChangeTime:
+			GlobalBoard.i += 1
+		if GlobalBoard.i >= recentWeaponChangeTime:
+			GlobalBoard.i = 0
+			GlobalBoard.recentPickUp = false
+	if $spawnTimer.time_left == 0 and !GlobalBoard.recentPickUp and GlobalBoard.playerSafe:
+		add_child(sPickup)
+```
+
+### script globals
+Any script can be made into a global script through the project settings.
+However, some of these can cause big issues for the game.
+Mainly, changing the player script / `movement.gd` to a global, duplicates
+the player in the scene during runtime.
+Also, changing the arena / `the_arena.gd` to a global script causes the
+whole scene to accelerate past the bounds of collision checks.
+Why does this happen? I do not know.
+Some scripts other than `global_board.gd` that function correctly as global
+scripts. these being; `bow_pickup.gd`, `mace_pickup.gd`, and `sword_pickup.gd`.
+Example of these in use:
+
+```GDscript
+if MacePickup.macePickedUp:
+	$activeWeapon/mace.visible = true
+	$activeWeapon/bow.visible = false
+	$activeWeapon/sword.visible = false
+if  SwordPickup.swordPickedUp:
+	$activeWeapon/sword.visible = true
+	$activeWeapon/bow.visible = false
+	$activeWeapon/mace.visible = false
+if BowPickup.bowPickedUp:
+	$activeWeapon/bow.visible = true
+	$activeWeapon/mace.visible = false
+	$activeWeapon/sword.visible = false
+```
+
+
+---
+
+
 ## Documenting
 
 ### Flowcharts

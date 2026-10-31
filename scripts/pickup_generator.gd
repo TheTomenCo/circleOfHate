@@ -3,6 +3,7 @@ extends Node2D
 #GOAL:
 #create an AI that creats pickup nodes inside of the area2D range-
 #-based on a list of conditions, and disapearing with different ones
+var recentWeaponChangeTime = 500
 @onready var bow = preload("res://assets/scenes/weapons/pickup-version/bowPickup.tscn")
 @onready var mace = preload("res://assets/scenes/weapons/pickup-version/macePickup.tscn")
 @onready var sword = preload("res://assets/scenes/weapons/pickup-version/swordPickup.tscn") 
@@ -12,17 +13,14 @@ extends Node2D
 
 func _process(delta: float) -> void:
 	if GlobalBoard.recentPickUp == true:
-		if GlobalBoard.i < 400:
+		if GlobalBoard.i < recentWeaponChangeTime:
 			GlobalBoard.i += 1
-		if GlobalBoard.i >= 400:
+		if GlobalBoard.i >= recentWeaponChangeTime:
 			GlobalBoard.i = 0
 			GlobalBoard.recentPickUp = false
+	if $spawnTimer.time_left == 0 and !GlobalBoard.recentPickUp and GlobalBoard.playerSafe:
+		add_child(sPickup)
 	#TEST list - un-comment to verify outputs
 	#print_debug(GlobalBoard.recentPickUp)
 	#print_debug($nonRecentEvent.time_left)
 	#print_debug(GlobalBoard.i)
-
-
-#add the sword pickup as a child of the scene
-func _on_spawn_timer_timeout() -> void:
-	add_child(sPickup)

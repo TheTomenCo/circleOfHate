@@ -2,11 +2,11 @@ extends CharacterBody2D
 const speed = 180
 
 func _physics_process(delta: float) -> void:
-	
 	var player_pos = $"../King".global_position
-	var target_pos = (player_pos - position).normalized()
-	
-	print_debug($"../King".global_position)
-	
-	if position.distance_to(player_pos) > 1:
-		position += target_pos * speed * delta
+	var direction = (player_pos - global_position).normalized()
+
+	print(name, " me: ", global_position, " king: ", $"../King".global_position)
+
+	if global_position.distance_to(player_pos) > 1:
+		velocity = direction * speed
+		move_and_slide()

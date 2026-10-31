@@ -12,9 +12,6 @@
 
 [sub_resource type="BoxMesh" id="BoxMesh_b4hbg"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_6l3rr"]
-size = Vector2(120, 118)
-
 [node name="theArena" type="Node2D"]
 script = ExtResource("1_pvthl")
 

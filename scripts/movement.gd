@@ -59,11 +59,16 @@ func _physics_process(delta: float) -> void:
 	else:
 		velocity.x = move_toward(velocity.x, 0, SPEED)
 		velocity.y = move_toward(velocity.y, 0, SPEED)
-# func rotateWeaponOnMouse():
-	#var mouseNormal = get_local_mouse_position().normalized()
-	##rotating requires weapons to reference
-
+	
 	move_and_slide()
+	
+func _process(delta: float) -> void:
+	# Here we get the global mouse position and store it in a var called mouse_pos
+	var mouse_pos = get_global_mouse_position()
+	# Now we get the active weapons rotation and equate it with the angle of the sum of-
+	# global_mouse_position and the nodes global_position
+	$activeWeapon.rotation = (mouse_pos - global_position).angle()
+
 
 # Here we create a new function called "take_damage" which has a parameter called "amount" that is-
 # an int equal to 1. It also returns nothing.

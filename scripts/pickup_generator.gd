@@ -19,7 +19,7 @@ func _process(delta: float) -> void:
 			GlobalBoard.i = 0
 			GlobalBoard.recentPickUp = false
 	if $spawnTimer.time_left == 0 and !GlobalBoard.recentPickUp and GlobalBoard.playerSafe:
-		add_child(sPickup)
+a		add_child(sPickup)
 	#TEST list - un-comment to verify outputs
 	#print_debug(GlobalBoard.recentPickUp)
 	#print_debug($spawnTimer.time_left)

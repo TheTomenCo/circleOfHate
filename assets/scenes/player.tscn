@@ -1,4 +1,4 @@
-[gd_scene load_steps=30 format=3 uid="uid://8e85rgwbimuw"]
+[gd_scene load_steps=31 format=3 uid="uid://8e85rgwbimuw"]
 
 [ext_resource type="Script" path="res://scripts/movement.gd" id="1_iv6of"]
 [ext_resource type="Texture2D" uid="uid://bkm7it62odety" path="res://assets/art/characters/King_Grey/King_Grey_King_Front.png" id="2_yik2b"]
@@ -11,6 +11,7 @@
 [ext_resource type="PackedScene" uid="uid://byf5saels78kk" path="res://assets/scenes/weapons/sword.tscn" id="8_fxyyb"]
 [ext_resource type="Script" path="res://scripts/bow.gd" id="9_my15d"]
 [ext_resource type="Script" path="res://scripts/sword.gd" id="11_ptt6d"]
+[ext_resource type="Texture2D" uid="uid://ebc0nnf8nt2h" path="res://textures/heart-png-15.png" id="12_cbunl"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_gj3go"]
 atlas = ExtResource("3_l3upj")
@@ -148,7 +149,7 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_pn4r8"]
-size = Vector2(80, 196)
+size = Vector2(156, 196)
 
 [node name="player" type="CharacterBody2D"]
 script = ExtResource("1_iv6of")
@@ -158,7 +159,6 @@ sprite_frames = SubResource("SpriteFrames_pviv1")
 animation = &"backWalk"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-position = Vector2(0, 1)
 scale = Vector2(0.5, 0.5)
 shape = SubResource("RectangleShape2D_pn4r8")
 
@@ -183,3 +183,45 @@ visible = false
 position = Vector2(1.00001, -114)
 scale = Vector2(0.259087, 0.259086)
 script = ExtResource("11_ptt6d")
+
+[node name="healthbar" type="CanvasLayer" parent="."]
+
+[node name="HBoxContainer" type="HBoxContainer" parent="healthbar"]
+offset_right = 164.0
+offset_bottom = 40.0
+
+[node name="heart1" type="TextureRect" parent="healthbar/HBoxContainer"]
+custom_minimum_size = Vector2(38.505, 0)
+layout_mode = 2
+
+[node name="Sprite2D" type="Sprite2D" parent="healthbar/HBoxContainer/heart1"]
+position = Vector2(19, 18)
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("12_cbunl")
+
+[node name="heart2" type="TextureRect" parent="healthbar/HBoxContainer"]
+custom_minimum_size = Vector2(38.505, 0)
+layout_mode = 2
+
+[node name="Sprite2D" type="Sprite2D" parent="healthbar/HBoxContainer/heart2"]
+position = Vector2(19, 18)
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("12_cbunl")
+
+[node name="heart3" type="TextureRect" parent="healthbar/HBoxContainer"]
+custom_minimum_size = Vector2(38.505, 0)
+layout_mode = 2
+
+[node name="Sprite2D" type="Sprite2D" parent="healthbar/HBoxContainer/heart3"]
+position = Vector2(19, 18)
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("12_cbunl")
+
+[node name="heart4" type="TextureRect" parent="healthbar/HBoxContainer"]
+custom_minimum_size = Vector2(38.505, 0)
+layout_mode = 2
+
+[node name="Sprite2D" type="Sprite2D" parent="healthbar/HBoxContainer/heart4"]
+position = Vector2(19, 18)
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("12_cbunl")

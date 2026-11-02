@@ -17,10 +17,8 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_jaiio"]
 size = Vector2(116, 116)
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_brd2t"]
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_12e2g"]
-size = Vector2(227.872, 156.4)
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_id57j"]
+size = Vector2(122, 122)
 
 [node name="theArena" type="Node2D"]
 script = ExtResource("1_pvthl")
@@ -44,8 +42,8 @@ scale = Vector2(31.53, 31.53)
 [node name="StaticBody2D" type="StaticBody2D" parent="border"]
 
 [node name="CollisionShape2D" type="CollisionPolygon2D" parent="border/StaticBody2D"]
-position = Vector2(-30.0032, -22.55)
-scale = Vector2(3.21, 3)
+position = Vector2(-30.0666, -22.6451)
+scale = Vector2(2.27994, 2.13087)
 build_mode = 1
 polygon = PackedVector2Array(31.1741, 15.1965, 31.172, -1.59145, 20.156, -6.83389, 9.00028, -1.53305, 9.00729, 14.5576, 9.00028, 30.1102, 20.1289, 37.4183, 31.172, 30.0879)
 
@@ -60,8 +58,13 @@ script = ExtResource("7_jwg5b")
 scale = Vector2(0.261186, 0.261186)
 texture = ExtResource("8_xmqpv")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Swordsman"]
+[node name="Hitbox" type="CollisionShape2D" parent="Swordsman"]
 shape = SubResource("RectangleShape2D_jaiio")
+
+[node name="Hurtbox" type="Area2D" parent="Swordsman"]
+
+[node name="area" type="CollisionShape2D" parent="Swordsman/Hurtbox"]
+shape = SubResource("RectangleShape2D_id57j")
 
 [node name="NavigationAgent2D" type="NavigationAgent2D" parent="Swordsman"]
 debug_enabled = true

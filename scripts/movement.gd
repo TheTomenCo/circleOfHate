@@ -37,8 +37,8 @@ func _physics_process(delta: float) -> void:
 			$playerAnimation.animation = "default"
 		#_: #"_:" acts as a default value when no others are met.
 			#$playerAnimation.animation = "default"
-	if (direction < Vector2(-1,-1) and (direction > Vector2(-0.8,-0.8))): #bug: going from looking up to walking left and up; doesnt change animation to leftWalk
-		$playerAnimation.animation = "leftWalk"
+	if direction.x < -0.5 and direction.y < -0.5:
+		$playerAnimation.animation = "leftWalk"   #Attempted bug fix
 	if (direction > Vector2(0.5,-0.8) and direction < Vector2(1,-0.6)):
 		$playerAnimation.animation = "rightWalk"
 	#print_debug(direction)      ##test for viewing direction Vector for doing animations

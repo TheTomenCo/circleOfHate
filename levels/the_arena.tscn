@@ -1,4 +1,4 @@
-[gd_scene load_steps=13 format=3 uid="uid://15fo5jvnxwqa"]
+[gd_scene load_steps=15 format=3 uid="uid://15fo5jvnxwqa"]
 
 [ext_resource type="PackedScene" uid="uid://8e85rgwbimuw" path="res://assets/scenes/player.tscn" id="1_cx4vv"]
 [ext_resource type="Script" path="res://scripts/the_arena.gd" id="1_pvthl"]
@@ -8,6 +8,7 @@
 [ext_resource type="Script" path="res://scripts/swordsman.gd" id="7_jwg5b"]
 [ext_resource type="Texture2D" uid="uid://c8mhdojrr7qyh" path="res://assets/art/characters/Archer_Green/Archer_Green_Archer_Front.png" id="8_mmbqg"]
 [ext_resource type="Texture2D" uid="uid://bmyunr5jedfuy" path="res://textures/m64Grass.jpg" id="8_xmqpv"]
+[ext_resource type="Texture2D" uid="uid://b6yo2461f83pd" path="res://assets/art/weapons/Arrow.png" id="9_2w2gx"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_r0h0x"]
 
@@ -17,6 +18,9 @@
 size = Vector2(116, 116)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_brd2t"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_12e2g"]
+size = Vector2(227.872, 156.4)
 
 [node name="theArena" type="Node2D"]
 script = ExtResource("1_pvthl")
@@ -97,3 +101,16 @@ scale = Vector2(2, 2)
 shape = SubResource("CircleShape2D_brd2t")
 
 [node name="NavigationAgent2D" type="NavigationAgent2D" parent="Archer"]
+
+[node name="Arrow" type="Area2D" parent="."]
+
+[node name="Sprite2D" type="Sprite2D" parent="Arrow"]
+position = Vector2(20.25, 24)
+scale = Vector2(0.160938, 0.14375)
+texture = ExtResource("9_2w2gx")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Arrow"]
+position = Vector2(33.2656, 8.21878)
+scale = Vector2(0.146875, 0.15625)
+shape = SubResource("RectangleShape2D_12e2g")
+one_way_collision_margin = 0.0

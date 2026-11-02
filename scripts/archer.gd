@@ -1,5 +1,5 @@
 extends CharacterBody2D
-const speed = 85
+const speed = 100
 const attack_range = 200
 const min_range = 120
 @export var cooldown = 1.5
@@ -29,4 +29,6 @@ func _physics_process(_delta):
 			shoot()
 		elif lobal_position.distance_to(player_pos) <  min_range:
 			move_and_slide()
+	
+func shoot():
 	

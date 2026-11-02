@@ -89,6 +89,7 @@ position = Vector2(266, 549)
 [node name="Archer" type="CharacterBody2D" parent="."]
 
 [node name="Sprite2D" type="Sprite2D" parent="Archer"]
+visible = false
 position = Vector2(-1, 0)
 scale = Vector2(0.996875, 1)
 texture = ExtResource("8_mmbqg")
@@ -101,6 +102,9 @@ scale = Vector2(2, 2)
 shape = SubResource("CircleShape2D_brd2t")
 
 [node name="NavigationAgent2D" type="NavigationAgent2D" parent="Archer"]
+
+[node name="Area2D" type="Area2D" parent="Archer"]
+priority = -1
 
 [node name="Arrow" type="Area2D" parent="."]
 

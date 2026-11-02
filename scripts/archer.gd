@@ -19,16 +19,7 @@ func _physics_process(_delta):
 	var direction = (player_pos - global_position).normalized()
 	
 	if global_position.distance_to(player_pos) > 1:
-		velocity = speed * direction
-		if global_position.distance_to(player_pos) < GlobalBoard.playerSafeDistance:
-			GlobalBoard.playerSafe = true
-		else :
-			GlobalBoard.playerSafe = false  
+		velocity = (player.position - position).normalized() * speed 
 			
 		if global_position.distance_to(player_pos) >  min_range and global_position.distance_to(player_pos) < attack_range:
 			shoot()
-		elif lobal_position.distance_to(player_pos) <  min_range:
-			move_and_slide()
-	
-func shoot():
-	

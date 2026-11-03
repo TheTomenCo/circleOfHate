@@ -1,6 +1,57 @@
-[gd_scene load_steps=2 format=3 uid="uid://80xrvgmvahkm"]
+[gd_scene load_steps=8 format=3 uid="uid://80xrvgmvahkm"]
 
 [ext_resource type="Script" path="res://scripts/playground.gd" id="1_wb80t"]
+[ext_resource type="Script" path="res://scripts/archer.gd" id="2_5cbt6"]
+[ext_resource type="Texture2D" uid="uid://c8mhdojrr7qyh" path="res://assets/art/characters/Archer_Green/Archer_Green_Archer_Front.png" id="3_glxkb"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_rxmwd"]
+radius = 8.06226
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_s2f2b"]
+radius = 18.0278
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_l47bw"]
+radius = 63.0317
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_86tiu"]
+radius = 89.0225
 
 [node name="Playground" type="Node2D"]
 script = ExtResource("1_wb80t")
+
+[node name="CharacterBody2D" type="CharacterBody2D" parent="."]
+script = ExtResource("2_5cbt6")
+
+[node name="Sprite2D" type="Sprite2D" parent="CharacterBody2D"]
+texture_filter = 1
+position = Vector2(21.75, -22)
+scale = Vector2(2.56667, 2.75)
+texture = ExtResource("3_glxkb")
+region_enabled = true
+region_rect = Rect2(0, 0, 15.0367, 16)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D"]
+position = Vector2(23, -5)
+shape = SubResource("CircleShape2D_rxmwd")
+
+[node name="NavigationAgent2D" type="NavigationAgent2D" parent="CharacterBody2D"]
+path_desired_distance = 3.0
+target_desired_distance = 3.0
+
+[node name="Area2D" type="Area2D" parent="CharacterBody2D"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D/Area2D"]
+position = Vector2(23, -17)
+shape = SubResource("CircleShape2D_s2f2b")
+
+[node name="Enter_area" type="Area2D" parent="CharacterBody2D"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D/Enter_area"]
+position = Vector2(25, -12)
+shape = SubResource("CircleShape2D_l47bw")
+
+[node name="Exit_area" type="Area2D" parent="CharacterBody2D"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D/Exit_area"]
+position = Vector2(24, -12)
+shape = SubResource("CircleShape2D_86tiu")

@@ -2,7 +2,7 @@ extends Area2D
 
 var speed = 600
 func _ready() -> void:
-	arrow.visible = false
+	Sprite2D.visible = false
 func _physics_process(delta):
 	position += transform.x * speed * delta
 

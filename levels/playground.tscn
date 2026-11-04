@@ -1,4 +1,4 @@
-[gd_scene load_steps=8 format=3 uid="uid://80xrvgmvahkm"]
+[gd_scene load_steps=9 format=3 uid="uid://80xrvgmvahkm"]
 
 [ext_resource type="Script" path="res://scripts/playground.gd" id="1_wb80t"]
 [ext_resource type="Script" path="res://scripts/archer.gd" id="2_8dv73"]
@@ -9,6 +9,8 @@
 [sub_resource type="CircleShape2D" id="CircleShape2D_w5iww"]
 radius = 32.1403
 
+[sub_resource type="SpriteFrames" id="SpriteFrames_hbqbs"]
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xcc07"]
 size = Vector2(57, 16)
 
@@ -17,6 +19,7 @@ script = ExtResource("1_wb80t")
 
 [node name="archer" type="CharacterBody2D" parent="."]
 script = ExtResource("2_8dv73")
+cooldown = null
 
 [node name="Sprite2D" type="Sprite2D" parent="archer"]
 texture_filter = 1
@@ -28,6 +31,9 @@ region_rect = Rect2(489, 0, 151, 160)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="archer"]
 position = Vector2(24, -27)
 shape = SubResource("CircleShape2D_w5iww")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="archer"]
+sprite_frames = SubResource("SpriteFrames_hbqbs")
 
 [node name="arrow" type="Area2D" parent="."]
 script = ExtResource("4_31s5x")

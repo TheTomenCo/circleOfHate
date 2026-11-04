@@ -69,12 +69,11 @@ func _process(delta: float) -> void:
 	# global_mouse_position and the nodes global_position
 	$activeWeapon.rotation = (mouse_pos - global_position).angle()
 
-
 # Here we create a new function called "take_damage" which has a parameter called "amount" that is-
 # an int equal to 1. It also returns nothing.
 func take_damage(amount: int = 1) -> void:
 	# Now we set how much the health will be reduced by (amount = 1) and the minimum it can be-
-	# -which is 0.
+	# which is 0.
 	health = max(health - amount, 0)
 	
 	# Then we call the update hearts function to actually edit the visuals

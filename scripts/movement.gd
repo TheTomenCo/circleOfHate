@@ -2,10 +2,8 @@ extends CharacterBody2D
 
 const SPEED = 300.0
 
-# Sets health to 4
 var health = 4
-# Creates an array called "hearts" and grabs the heart textures in the HBoxContainer
-# @onready simply means "only do this when the scene is ready" (this is really cool)
+
 @onready var hearts = [
 	$healthbar/HBoxContainer/heart1,
 	$healthbar/HBoxContainer/heart2,
@@ -63,36 +61,15 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 	
 func _process(delta: float) -> void:
-	# Here we get the global mouse position and store it in a var called mouse_pos
 	var mouse_pos = get_global_mouse_position()
-	# Now we get the active weapons rotation and equate it with the angle of the sum of-
-	# global_mouse_position and the nodes global_position
 	$activeWeapon.rotation = (mouse_pos - global_position).angle()
 
-# Here we create a new function called "take_damage" which has a parameter called "amount" that is-
-# an int equal to 1. It also returns nothing.
 func take_damage(amount: int = 1) -> void:
-	# Now we set how much the health will be reduced by (amount = 1) and the minimum it can be-
-	# which is 0.
 	health = max(health - amount, 0)
-	
-	# Then we call the update hearts function to actually edit the visuals
 	update_hearts()
-	
-	# Then we ask if health is equal to 0 (double equals so we make sure health is an int-
-	# probably not needed)
 	if health == 0:
-		# And finally some result, to be replaced with functionality later
 		print("player died") 
 
-# Creates a function called update_hearts which returns no value
 func update_hearts() -> void:
-	
-	# Here we loop once per heart (size being 4, so 4 times). "place" is 0 on the first pass, 1 on-
-	# the next, and so on. Essentially "loop for as long as place can fit into hearts array size-
-	# while being incremented"
 	for place in hearts.size():
-		
-		# Now we show the heart at this position in the array if place < health is true, hide it-
-		# if false.
 		hearts[place].visible = place < health

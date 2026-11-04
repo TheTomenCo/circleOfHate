@@ -20,6 +20,4 @@ func _physics_process(_delta):
 	
 	if global_position.distance_to(player_pos) > 1:
 		velocity = (player.position - position).normalized() * speed 
-			
-		if global_position.distance_to(player_pos) >  min_range and global_position.distance_to(player_pos) < attack_range:
-			shoot()
+	move_and_slide()

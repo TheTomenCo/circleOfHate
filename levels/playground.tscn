@@ -1,16 +1,19 @@
-[gd_scene load_steps=5 format=3 uid="uid://80xrvgmvahkm"]
+[gd_scene load_steps=8 format=3 uid="uid://80xrvgmvahkm"]
 
 [ext_resource type="Script" path="res://scripts/playground.gd" id="1_wb80t"]
 [ext_resource type="Script" path="res://scripts/archer.gd" id="2_8dv73"]
 [ext_resource type="Texture2D" uid="uid://c8mhdojrr7qyh" path="res://assets/art/characters/Archer_Green/Archer_Green_Archer_Front.png" id="3_yv1vc"]
+[ext_resource type="Script" path="res://levels/arrow.gd" id="4_31s5x"]
+[ext_resource type="Texture2D" uid="uid://b6yo2461f83pd" path="res://assets/art/weapons/Arrow.png" id="5_wil3b"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_w5iww"]
 radius = 32.1403
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xcc07"]
+size = Vector2(57, 16)
+
 [node name="Playground" type="Node2D"]
 script = ExtResource("1_wb80t")
-
-[node name="arrow" type="Area2D" parent="."]
 
 [node name="archer" type="CharacterBody2D" parent="."]
 script = ExtResource("2_8dv73")
@@ -23,5 +26,19 @@ region_enabled = true
 region_rect = Rect2(489, 0, 151, 160)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="archer"]
-position = Vector2(24, -19)
+position = Vector2(24, -27)
 shape = SubResource("CircleShape2D_w5iww")
+
+[node name="arrow" type="Area2D" parent="."]
+script = ExtResource("4_31s5x")
+
+[node name="Sprite2D" type="Sprite2D" parent="arrow"]
+texture_filter = 1
+position = Vector2(138, -59)
+rotation = 0.834267
+scale = Vector2(0.123438, 0.132813)
+texture = ExtResource("5_wil3b")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="arrow"]
+position = Vector2(140, -60)
+shape = SubResource("RectangleShape2D_xcc07")

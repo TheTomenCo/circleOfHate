@@ -1,4 +1,4 @@
-[gd_scene load_steps=12 format=3 uid="uid://15fo5jvnxwqa"]
+[gd_scene load_steps=15 format=3 uid="uid://15fo5jvnxwqa"]
 
 [ext_resource type="PackedScene" uid="uid://8e85rgwbimuw" path="res://assets/scenes/player.tscn" id="1_cx4vv"]
 [ext_resource type="Script" path="res://scripts/the_arena.gd" id="1_pvthl"]
@@ -6,6 +6,7 @@
 [ext_resource type="AudioStream" uid="uid://r3w55rftr7iw" path="res://assets/audio/SwordSFX.mp3" id="4_jpsox"]
 [ext_resource type="PackedScene" uid="uid://ba2om44ot3o1o" path="res://assets/AI/pickup_generator.tscn" id="5_acwi0"]
 [ext_resource type="Script" path="res://scripts/swordsman.gd" id="7_jwg5b"]
+[ext_resource type="Texture2D" uid="uid://c8mhdojrr7qyh" path="res://assets/art/characters/Archer_Green/Archer_Green_Archer_Front.png" id="8_kktkj"]
 [ext_resource type="Texture2D" uid="uid://bmyunr5jedfuy" path="res://textures/m64Grass.jpg" id="8_xmqpv"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_r0h0x"]
@@ -17,6 +18,37 @@ size = Vector2(116, 116)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_id57j"]
 size = Vector2(122, 122)
+
+[sub_resource type="GDScript" id="GDScript_ax0yc"]
+script/source = "extends CharacterBody2D
+
+
+const SPEED = 300.0
+const JUMP_VELOCITY = -400.0
+
+
+func _physics_process(delta: float) -> void:
+	# Add the gravity.
+	if not is_on_floor():
+		velocity += get_gravity() * delta
+
+	# Handle jump.
+	if Input.is_action_just_pressed(\"ui_accept\") and is_on_floor():
+		velocity.y = JUMP_VELOCITY
+
+	# Get the input direction and handle the movement/deceleration.
+	# As good practice, you should replace UI actions with custom gameplay actions.
+	var direction := Input.get_axis(\"ui_left\", \"ui_right\")
+	if direction:
+		velocity.x = direction * SPEED
+	else:
+		velocity.x = move_toward(velocity.x, 0, SPEED)
+
+	move_and_slide()
+"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_acuco"]
+size = Vector2(100, 109)
 
 [node name="theArena" type="Node2D"]
 script = ExtResource("1_pvthl")
@@ -86,5 +118,21 @@ mesh = SubResource("BoxMesh_b4hbg")
 
 [node name="pickupGenerator" parent="." instance=ExtResource("5_acwi0")]
 position = Vector2(266, 549)
+
+[node name="Archer" type="CharacterBody2D" parent="."]
+script = SubResource("GDScript_ax0yc")
+
+[node name="Sprite2D" type="Sprite2D" parent="Archer"]
+texture_filter = 1
+position = Vector2(255, 139)
+texture = ExtResource("8_kktkj")
+region_enabled = true
+region_rect = Rect2(510, 30.0742, 100, 110.864)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Archer"]
+position = Vector2(255, 140.5)
+shape = SubResource("RectangleShape2D_acuco")
+
+[node name="NavigationAgent2D" type="NavigationAgent2D" parent="Archer"]
 
 [connection signal="body_entered" from="Swordsman/Hurtbox" to="Swordsman" method="hurtbox_body_entered"]

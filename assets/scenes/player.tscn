@@ -169,25 +169,30 @@ shape = SubResource("RectangleShape2D_pn4r8")
 
 [node name="mace" parent="activeWeapon" instance=ExtResource("6_cms7o")]
 visible = false
-position = Vector2(-4.29153e-06, -117)
-scale = Vector2(0.276323, 0.280928)
+position = Vector2(100, 0)
+rotation = 0.785398
+scale = Vector2(0.3, 0.305)
 script = ExtResource("7_o3v33")
 
 [node name="bow" parent="activeWeapon" instance=ExtResource("7_3bul3")]
 visible = false
-position = Vector2(8.52346e-06, -78)
-scale = Vector2(0.20694, 0.206081)
+position = Vector2(100, 0)
+rotation = 0.785398
+scale = Vector2(0.301, 0.3)
 script = ExtResource("9_my15d")
 
 [node name="sword" parent="activeWeapon" instance=ExtResource("8_fxyyb")]
 visible = false
-position = Vector2(1.00001, -114)
-scale = Vector2(0.259087, 0.259086)
+position = Vector2(100, 0)
+rotation = 0.785398
+scale = Vector2(0.3, 0.3)
 script = ExtResource("11_ptt6d")
 
 [node name="indicator" type="Sprite2D" parent="activeWeapon"]
-scale = Vector2(0.0898438, 0.0898438)
+scale = Vector2(0.0390625, 0.0618899)
 texture = ExtResource("12_y87ja")
+offset = Vector2(0, 1000)
+flip_v = true
 
 [node name="healthbar" type="CanvasLayer" parent="."]
 

@@ -12,6 +12,8 @@ var health = 4
 ]
 
 func _ready() -> void:
+	# Modulate is how you access color tint for rgb or a for alpha, which we use here for opacity.
+	$activeWeapon/indicator.modulate.a = 0.5
 	$playerAnimation.play()
 	
 	# Hides mouse for more visual engagement.

@@ -6,15 +6,9 @@ extends Node2D
 enum States {idle, contestedSpawning, closeSpawning, safeSpawning}
 var state: States = States.idle
 var recentWeaponChangeTime = 200
-<<<<<<< Updated upstream
-=======
 var swordAdded = false
 var bowAdded = false
 var maceAdded = false
-<<<<<<< Updated upstream
->>>>>>> Stashed changes
-=======
->>>>>>> Stashed changes
 @onready var bow = preload("res://assets/scenes/weapons/pickup-version/bowPickup.tscn")
 @onready var mace = preload("res://assets/scenes/weapons/pickup-version/macePickup.tscn")
 @onready var sword = preload("res://assets/scenes/weapons/pickup-version/swordPickup.tscn") 
@@ -31,15 +25,6 @@ func _process(delta: float) -> void:
 		if GlobalBoard.i >= recentWeaponChangeTime:
 			GlobalBoard.i = 0
 			GlobalBoard.recentPickUp = false
-<<<<<<< Updated upstream
-<<<<<<< Updated upstream
-	if $spawnTimer.time_left == 0 and !GlobalBoard.recentPickUp and GlobalBoard.playerSafe and !SwordPickup.swordPickedUp:
-		SwordPickup.swordPickedUp = true
-		add_child(sPickup)
-=======
-=======
->>>>>>> Stashed changes
-
 	if $spawnTimer.time_left == 0 and !GlobalBoard.recentPickUp and GlobalBoard.playerSafe and !swordAdded:
 		addSword()
 		print_debug("sword spawned")
@@ -54,12 +39,7 @@ func _process(delta: float) -> void:
 		state = States.contestedSpawning
 	#states
 	if state == States.contestedSpawning:
-		GlobalBoard.pickupGenPos = GlobalBoard.contestedPoint
-<<<<<<< Updated upstream
->>>>>>> Stashed changes
-=======
->>>>>>> Stashed changes
-	
+		GlobalBoard.pickupGenPos = GlobalBoard.contestedPoint	
 	#TEST list - un-comment to verify outputs
 	#print_debug(GlobalBoard.recentPickUp)
 	#print_debug($spawnTimer.time_left)

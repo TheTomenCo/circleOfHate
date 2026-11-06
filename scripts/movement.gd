@@ -15,11 +15,20 @@ func _ready() -> void:
 	# Modulate is how you access color tint for rgb or a for alpha, which we use here for opacity.
 	$activeWeapon/indicator.modulate.a = 0.5
 	$playerAnimation.play()
+<<<<<<< Updated upstream
+<<<<<<< Updated upstream
 	
 	# Hides mouse for more visual engagement.
 	Input.set_mouse_mode(Input.MOUSE_MODE_HIDDEN)
+=======
+	GlobalBoard.playerPos = $".".global_position
+>>>>>>> Stashed changes
+=======
+	GlobalBoard.playerPos = $".".global_position
+>>>>>>> Stashed changes
 
 func _physics_process(delta: float) -> void:
+	GlobalBoard.playerPos = $".".global_position
 	#variables read from the global script [weapon]_pickup.gd
 	#could be better done with a switch case and default of all !visible
 	if MacePickup.macePickedUp:
@@ -67,8 +76,13 @@ func _physics_process(delta: float) -> void:
 		velocity.x = move_toward(velocity.x, 0, SPEED)
 		velocity.y = move_toward(velocity.y, 0, SPEED)
 	
-	move_and_slide()
+	#TEST
+	#print_debug(GlobalBoard.playerPos)
 	
+	
+	move_and_slide()
+
+
 func _process(delta: float) -> void:
 	var mouse_pos = get_global_mouse_position()
 	

@@ -12,19 +12,14 @@ func _physics_process(delta: float) -> void:
 
 	if global_position.distance_to(player_pos) > 1:
 		velocity = direction * speed
-<<<<<<< Updated upstream
-<<<<<<< Updated upstream
 		if global_position.distance_to(player_pos) < GlobalBoard.playerSafeDistance:
 			GlobalBoard.playerSafe = true
 		else:
 			GlobalBoard.playerSafe = false
-=======
 		if GlobalBoard.closestEnemyDistance < GlobalBoard.playerSafeDistance:
 			GlobalBoard.playerSafe = false
-=======
 		if GlobalBoard.closestEnemyDistance < GlobalBoard.playerSafeDistance:
 			GlobalBoard.playerSafe = false
->>>>>>> Stashed changes
 		elif (GlobalBoard.closestEnemyDistance > GlobalBoard.playerSafeDistance) and (GlobalBoard.closestEnemyDistance < GlobalBoard.enemyCloseDistance):
 			GlobalBoard.enemyClose = true
 		else:
@@ -35,10 +30,6 @@ func _physics_process(delta: float) -> void:
 		else:
 			GlobalBoard.playerVerySafe = false
 	
-<<<<<<< Updated upstream
->>>>>>> Stashed changes
-=======
->>>>>>> Stashed changes
 	#TEST
 	#un-comment to see when player is safe
 	#print_debug(GlobalBoard.playerVerySafe)

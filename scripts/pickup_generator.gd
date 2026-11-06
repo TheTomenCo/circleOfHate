@@ -7,6 +7,8 @@ enum States {idle, contestedSpawning, closeSpawning, safeSpawning}
 var state: States = States.idle
 var recentWeaponChangeTime = 200
 var swordAdded = false
+var bowAdded = false
+var maceAdded = false
 @onready var bow = preload("res://assets/scenes/weapons/pickup-version/bowPickup.tscn")
 @onready var mace = preload("res://assets/scenes/weapons/pickup-version/macePickup.tscn")
 @onready var sword = preload("res://assets/scenes/weapons/pickup-version/swordPickup.tscn") 

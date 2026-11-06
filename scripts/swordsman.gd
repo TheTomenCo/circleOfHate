@@ -12,9 +12,7 @@ func _physics_process(delta: float) -> void:
 
 	if global_position.distance_to(player_pos) > 1:
 		velocity = direction * speed
-		if global_position.distance_to(player_pos) < GlobalBoard.playerSafeDistance:
-			GlobalBoard.playerSafe = true
-		else:
+		if $".".global_position.distance_to(player_pos) < GlobalBoard.playerSafeDistance:
 			GlobalBoard.playerSafe = false
 		if GlobalBoard.closestEnemyDistance < GlobalBoard.playerSafeDistance:
 			GlobalBoard.playerSafe = false

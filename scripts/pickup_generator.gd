@@ -7,8 +7,6 @@ enum States {idle, contestedSpawning, closeSpawning, safeSpawning}
 var state: States = States.idle
 var recentWeaponChangeTime = 200
 var swordAdded = false
-var bowAdded = false
-var maceAdded = false
 @onready var bow = preload("res://assets/scenes/weapons/pickup-version/bowPickup.tscn")
 @onready var mace = preload("res://assets/scenes/weapons/pickup-version/macePickup.tscn")
 @onready var sword = preload("res://assets/scenes/weapons/pickup-version/swordPickup.tscn") 
@@ -25,6 +23,7 @@ func _process(delta: float) -> void:
 		if GlobalBoard.i >= recentWeaponChangeTime:
 			GlobalBoard.i = 0
 			GlobalBoard.recentPickUp = false
+	
 	if $spawnTimer.time_left == 0 and !GlobalBoard.recentPickUp and GlobalBoard.playerSafe and !swordAdded:
 		addSword()
 		print_debug("sword spawned")
@@ -34,12 +33,14 @@ func _process(delta: float) -> void:
 	if $spawnTimer.time_left == 0 and !GlobalBoard.recentPickUp and !GlobalBoard.playerSafe and !maceAdded:
 		addMace()
 		print_debug("mace spawned")
-	#state set
+  
+  #state set
 	if GlobalBoard.enemyClose:# and (noWeaponsEQ):
 		state = States.contestedSpawning
 	#states
 	if state == States.contestedSpawning:
-		GlobalBoard.pickupGenPos = GlobalBoard.contestedPoint	
+		GlobalBoard.pickupGenPos = GlobalBoard.contestedPoint
+
 	#TEST list - un-comment to verify outputs
 	#print_debug(GlobalBoard.recentPickUp)
 	#print_debug($spawnTimer.time_left)

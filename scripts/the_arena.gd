@@ -4,7 +4,7 @@ var spawnCounter = 0
 
 
 func _ready() -> void:
-	pass
+	GlobalBoard.pickupGenPos = $pickupGenerator.global_position
 
 
 func _process(delta: float) -> void:

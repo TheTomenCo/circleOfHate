@@ -4,7 +4,6 @@ func _ready() -> void:
 	visible = false
 	get_tree().paused = false
 
-
 func _on_quit_pressed() -> void:
 	get_tree().paused = false
 	get_tree().quit()

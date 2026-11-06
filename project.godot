@@ -25,6 +25,7 @@ BowPickup="*res://scripts/bow_pickup.gd"
 MacePickup="*res://scripts/mace_pickup.gd"
 SwordPickup="*res://scripts/sword_pickup.gd"
 GlobalBoard="*res://global_board.gd"
+PickupStates="*res://scripts/pickupStates/pickup_states.gd"
 
 [input]
 

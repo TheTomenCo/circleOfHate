@@ -31,7 +31,7 @@ func _process(delta: float) -> void:
 		add_child(sPickup)
 ```
 
-### script globals
+### Script Globals
 Any script can be made into a global script through the project settings.
 However, some of these can cause big issues for the game.
 Mainly, changing the player script / `movement.gd` to a global, duplicates
@@ -41,6 +41,7 @@ whole scene to accelerate past the bounds of collision checks.
 Why does this happen? I do not know.
 Some scripts other than `global_board.gd` that function correctly as global
 scripts. these being; `bow_pickup.gd`, `mace_pickup.gd`, and `sword_pickup.gd`.
+
 Example of these in use:
 
 ```GDscript
@@ -58,10 +59,48 @@ if BowPickup.bowPickedUp:
 	$activeWeapon/sword.visible = false
 ```
 
+### Health System
+The way the health system works in the game is by setting up the following on the player end is that we create a function called `take_damage`, which has a parameter called `amount` which is an int equal to 1.
+
+```GDscript
+func take_damage(amount: int = 1) -> void:
+```
+
+Then we put the following at the top near the rest of the variables `var health = 4`.
+
+Next we create a variable which is equal to an argument where we use the method "max()" which selects the highest number in a set and returns it. in the following case;'
+
+```GDscript
+health = max(health - amount, 0)
+```
+
+This means that health (which has been set at 4) is = the sum of 4 - 1 with a minimum of 0. This is so we don't have to account for further negative numbers. Then it select the highest number being 3. This is the first time the function is called of course. 
+
+Next we use a simple if statement that checks if health is the same value as 0 and is of type int and `print("player died")`.
+
+```GDscript
+if health == 0:
+	print("player died")
+```
+
+Now we have the number 3. Then we call the next function, `update_hearts()`.
+
+To update the hearts we need to use a for loop here we loop once per heart (size being 4, so 4 times). "place" is 0 on the first pass, 1 on the next, and so on. Essentially "loop for as long as place can fit into hearts array size while being incremented".
+
+```GDscript
+func update_hearts() -> void:
+	for place in hearts.size():
+```
+
+So here as you can see we say "for however many time 0 fits into the number of hearts while being incremented" do X. What we then have it do is use place to turn the heart invisible. We take whatever place is and pass it into the array we want to access like so;
+
+```GDscript
+hearts[place].visible = place < health
+```
+
+As you can see we access the visibility of a certain heart in the hearts array by using the for loop variable "place" so that every time it runs through it checks if place is less than health and if it is not then the visibility of that heart is false.
 
 ---
-
-
 ## Documenting
 
 ### Flowcharts
@@ -94,21 +133,16 @@ or in script comments. Comments are still a huge part in understanding
 code while the docs act as a backup and re-enforce your own understanding
 of the code.
 
-
 ---
-
-
-## features
-
-
-#### weapon pickups
+## Features
+#### Weapon Pickups
 the weapon pickup system works off of 2 combined scenes. `[weapon]Pickup.tscn` and `[weapon].tscn`.
 The pickup scene has a detection radius using `area2D` which sends a signal to the 
 [global] (https://www.tomen.games/progects/documentation/godot_globals) script `[weapon]_pickup.gd`
 changing the variable `[weapon]Pickup.[weapon]PickedUp` to true.
 This is then read by the player/`movement.gd` script which changes the visible weapon accordingly.
 
-##### pickup time passed
+##### Pickup Time Passed
 after picking up a weapon, a global variable on the GlobalVariable board,
 `recentPickup`, is changed to true. This is to furfil the `if: time elapsed`
 condition for the system.
@@ -123,8 +157,7 @@ if GlobalBoard.recentPickUp == true:
 ```
 
 ---
-
-#### animation turning
+#### Animation Turning
 The player sprite turns based on the directional key being pressed at the current time.
 To do this, it reads the 2D Vector output of `direction`:
 

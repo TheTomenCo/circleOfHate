@@ -85,6 +85,6 @@ scale = Vector2(20, 20)
 mesh = SubResource("BoxMesh_b4hbg")
 
 [node name="pickupGenerator" parent="." instance=ExtResource("5_acwi0")]
-position = Vector2(266, 549)
+position = Vector2(280, 116)
 
 [connection signal="body_entered" from="Swordsman/Hurtbox" to="Swordsman" method="hurtbox_body_entered"]

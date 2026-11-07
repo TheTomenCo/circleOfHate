@@ -20,7 +20,7 @@ func _physics_process(_delta):
 	var player_pos = $"../King".global_position
 	var direction = (player_pos - global_position).normalized()
 
-	if global_position.distance_to(player_pos) > 1:
+	if global_position.distance_to(player_pos) > 4:
 		velocity = direction * speed
 		if $".".global_position.distance_to(player_pos) < GlobalBoard.playerSafeDistance:
 			GlobalBoard.playerSafe = false

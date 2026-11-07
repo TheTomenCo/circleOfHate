@@ -17,18 +17,12 @@ func _ready():
 
 
 func _physics_process(_delta):
-	var player_pos = $"../King".global_position
-	var direction = (player_pos - global_position).normalized()
-
-	if global_position.distance_to(player_pos) > 4:
-		velocity = direction * speed
-		if $".".global_position.distance_to(player_pos) < GlobalBoard.playerSafeDistance:
-			GlobalBoard.playerSafe = false
-		else:
-			GlobalBoard.playerSafe = true
-	#TEST
-	#un-comment to see when player is safe
-	#print_debug(GlobalBoard.playerSafe)
+	var distance = global_position.distance_to(player.global_position)
+	if distance < min_range:
+		velocity = (global_position - player.global_position).normalized() * speed
+	elif distance > attack_range:
+		velocity = Vector2.ZERO
+		
 
 	move_and_slide()
 

@@ -1,8 +1,7 @@
 extends CharacterBody2D
 
-const speed = 80
-const attack_range = 200
-const min_range = 120
+const speed = 100
+const min_range = 100
 
 @export var cooldown := 1.5
 @export var Goal: Node = null
@@ -20,8 +19,8 @@ func _physics_process(_delta):
 	var distance = global_position.distance_to(player.global_position)
 	if distance < min_range:
 		velocity = (global_position - player.global_position).normalized() * speed
-	elif distance > attack_range:
-		velocity = Vector2.ZERO
+	elif distance > min_range:
+		velocity = (global_position + player.global_position).normalized() * speed
 		
 
 	move_and_slide()

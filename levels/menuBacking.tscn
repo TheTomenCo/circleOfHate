@@ -1,9 +1,11 @@
-[gd_scene load_steps=8 format=3 uid="uid://mi8iouywc20v"]
+[gd_scene load_steps=10 format=3 uid="uid://mi8iouywc20v"]
 
 [ext_resource type="PackedScene" uid="uid://b8sb583x51wuo" path="res://sword.blend" id="1_lucth"]
 [ext_resource type="Script" path="res://scripts/main_menu.gd" id="1_w8rsl"]
 [ext_resource type="Texture2D" uid="uid://cebkcogrnqd4r" path="res://assets/art/m64Sky.jpg" id="3_2itx4"]
 [ext_resource type="PackedScene" uid="uid://dpj6vpn0lj5vy" path="res://menus/main_menu.tscn" id="4_c57k0"]
+[ext_resource type="PackedScene" uid="uid://vlwgyqvvislu" path="res://menus/options_menu.tscn" id="5_rxjr8"]
+[ext_resource type="AudioStream" uid="uid://vkq2t4g6tn4y" path="res://assets/music/GO!.mp3" id="6_s5i7y"]
 
 [sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_kbp1a"]
 panorama = ExtResource("3_2itx4")
@@ -31,3 +33,9 @@ environment = SubResource("Environment_8mmld")
 transform = Transform3D(0.897253, 0.0110041, -0.441379, 0.178382, 0.90543, 0.385196, 0.403877, -0.424352, 0.810437, -5.88328, 2.82986, 4.72745)
 
 [node name="mainMenu" parent="." instance=ExtResource("4_c57k0")]
+
+[node name="options_menu" parent="." instance=ExtResource("5_rxjr8")]
+visible = false
+
+[node name="menuMusic" type="AudioStreamPlayer3D" parent="."]
+stream = ExtResource("6_s5i7y")

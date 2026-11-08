@@ -2,7 +2,7 @@ extends Node3D
 
 
 func _ready() -> void:
-	pass # Replace with function body.
+	$menuMusic.play()
 
 
 func _process(delta: float) -> void:

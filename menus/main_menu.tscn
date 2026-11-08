@@ -1,6 +1,13 @@
-[gd_scene load_steps=2 format=3 uid="uid://dpj6vpn0lj5vy"]
+[gd_scene load_steps=3 format=3 uid="uid://dpj6vpn0lj5vy"]
 
 [ext_resource type="Script" path="res://scripts/mainMenu.gd" id="1_6mvje"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_enxum"]
+font_size = 40
+outline_size = 10
+outline_color = Color(0, 0, 0, 1)
+shadow_size = 14
+shadow_color = Color(0.577469, 0.456155, 0.149633, 1)
 
 [node name="mainMenu" type="CanvasLayer"]
 script = ExtResource("1_6mvje")
@@ -43,6 +50,14 @@ offset_top = 409.0
 offset_right = 604.0
 offset_bottom = 440.0
 text = "OPTIONS"
+
+[node name="Label" type="Label" parent="."]
+offset_left = 409.0
+offset_top = 37.0
+offset_right = 717.0
+offset_bottom = 92.0
+text = "CIRCLE OF HATE"
+label_settings = SubResource("LabelSettings_enxum")
 
 [connection signal="pressed" from="buttonManager/start" to="." method="_on_start_pressed"]
 [connection signal="pressed" from="buttonManager/quit" to="." method="_on_quit_pressed"]

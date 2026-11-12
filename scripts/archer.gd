@@ -1,37 +1,31 @@
 extends CharacterBody2D
 
-const speed = 100
-const min_range = 100
+const speed = 80
+const min_range = 500
+
 
 @export var cooldown := 1.5
-@export var Goal: Node = null
+
 
 var player: Node2D = null
-var can_shoot := false
+var has_bow := false
 
 @onready var nav_agent = $NavigationAgent2D
 
 func _ready():
-	player = $"../King"
-
+	player = $"../King" # define player node
+	
 
 func _physics_process(_delta):
 	var distance = global_position.distance_to(player.global_position)
-	if distance < min_range:
-		velocity = (global_position - player.global_position).normalized() * speed
-	elif distance > min_range:
-		velocity = (global_position + player.global_position).normalized() * speed
-		
 
+	if distance < min_range:
+		velocity = (global_position - player.global_position).normalized() * speed # Move away from player
+	elif distance > min_range:
+		velocity = (player.global_position - global_position).normalized() * speed	#Move towards player
+	else:
+		velocity = Vector2.ZERO #Stay still
+	
 	move_and_slide()
 
-
-func find_bow():
-	for node in get_tree().get_nodes_in_group("pickup_items"):
-		if node.get_script() != null:
-			var script_path = node.get_script().resource_path
-
-			if script_path.ends_with("bow.gd"):
-				return node
-
-	return null
+		

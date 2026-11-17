@@ -4,12 +4,11 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://clcpdfvpoja21"
-path="res://.godot/imported/sword.blend-c14453e22b8407fb71ae836bf4c0fa45.scn"
+valid=false
 
 [deps]
 
 source_file="res://assets/scenes/weapons/sword.blend"
-dest_files=["res://.godot/imported/sword.blend-c14453e22b8407fb71ae836bf4c0fa45.scn"]
 
 [params]
 

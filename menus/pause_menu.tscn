@@ -34,9 +34,9 @@ anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
 offset_left = -36.0
-offset_top = -34.0
+offset_top = -76.0
 offset_right = 36.0
-offset_bottom = -3.0
+offset_bottom = -45.0
 grow_horizontal = 2
 text = "RESUME"
 
@@ -54,5 +54,14 @@ grow_horizontal = 2
 grow_vertical = 0
 text = "QUIT GAME"
 
+[node name="options" type="Button" parent="Control"]
+layout_mode = 0
+offset_left = -19.0
+offset_top = -33.0
+offset_right = 60.0
+offset_bottom = -2.0
+text = "OPTIONS"
+
 [connection signal="pressed" from="Control/resume" to="." method="_on_resume_pressed"]
 [connection signal="pressed" from="Control/quit" to="." method="_on_quit_pressed"]
+[connection signal="pressed" from="Control/options" to="." method="_on_options_pressed"]

@@ -3,11 +3,11 @@
 [ext_resource type="PackedScene" uid="uid://8e85rgwbimuw" path="res://assets/scenes/player.tscn" id="1_cx4vv"]
 [ext_resource type="Script" path="res://scripts/the_arena.gd" id="1_pvthl"]
 [ext_resource type="PackedScene" uid="uid://c02u0ya32n1sb" path="res://menus/pause_menu.tscn" id="3_6b0kf"]
+[ext_resource type="AudioStream" uid="uid://djqgml7esprvq" path="res://assets/music/Shadow the Hedgehog - I Am... All Of Me But With Sega Genesis Megadrive Soundfont.mp3" id="3_fyp3n"]
 [ext_resource type="AudioStream" uid="uid://r3w55rftr7iw" path="res://assets/audio/SwordSFX.mp3" id="4_jpsox"]
 [ext_resource type="PackedScene" uid="uid://ba2om44ot3o1o" path="res://assets/AI/pickup_generator.tscn" id="5_acwi0"]
 [ext_resource type="Script" path="res://scripts/swordsman.gd" id="7_jwg5b"]
-[ext_resource type="Texture2D" uid="uid://c8mhdojrr7qyh" path="res://assets/art/characters/Archer_Green/Archer_Green_Archer_Front.png" id="8_kktkj"]
-[ext_resource type="Script" path="res://scripts/archer.gd" id="8_o0aps"]
+[ext_resource type="PackedScene" uid="uid://cyq5gjsqjnlpo" path="res://menus/in_game_options_menu.tscn" id="8_50qyx"]
 [ext_resource type="Texture2D" uid="uid://bmyunr5jedfuy" path="res://textures/m64Grass.jpg" id="8_xmqpv"]
 [ext_resource type="Script" path="res://scripts/arrow.gd" id="10_dbd1m"]
 [ext_resource type="Texture2D" uid="uid://b6yo2461f83pd" path="res://assets/art/weapons/Arrow.png" id="10_od73m"]
@@ -61,6 +61,9 @@ polygon = PackedVector2Array(31.1741, 15.1965, 31.172, -1.59145, 20.156, -6.8338
 [node name="King" parent="." instance=ExtResource("1_cx4vv")]
 position = Vector2(279, 367)
 
+[node name="iAmAllOfMe" type="AudioStreamPlayer2D" parent="King"]
+stream = ExtResource("3_fyp3n")
+
 [node name="Swordsman" type="CharacterBody2D" parent="."]
 position = Vector2(700, 300)
 script = ExtResource("7_jwg5b")
@@ -99,6 +102,13 @@ mesh = SubResource("BoxMesh_b4hbg")
 
 [node name="pickupGenerator" parent="." instance=ExtResource("5_acwi0")]
 position = Vector2(280, 116)
+
+[node name="in_game_options_menu" parent="." instance=ExtResource("8_50qyx")]
+process_mode = 3
+
+[node name="musicReplay" type="Timer" parent="."]
+
+[connection signal="finished" from="King/iAmAllOfMe" to="." method="_on_i_am_all_of_me_finished"]
 
 [node name="Archer" type="CharacterBody2D" parent="."]
 position = Vector2(253, 141)
@@ -139,3 +149,4 @@ position = Vector2(6.5, -1)
 shape = SubResource("RectangleShape2D_yexm5")
 
 [connection signal="body_entered" from="Swordsman/Hurtbox" to="Swordsman" method="hurtbox_body_entered"]
+[connection signal="timeout" from="musicReplay" to="." method="_on_music_replay_timeout"]

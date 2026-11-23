@@ -1,0 +1,87 @@
+[gd_scene load_steps=5 format=3 uid="uid://cyq5gjsqjnlpo"]
+
+[ext_resource type="Script" path="res://scripts/options_menu.gd" id="1_mg6gl"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_44ccn"]
+font_size = 36
+outline_size = 10
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_6knx0"]
+font_size = 22
+
+[sub_resource type="LabelSettings" id="LabelSettings_pxn30"]
+font_size = 22
+
+[node name="options_menu" type="CanvasLayer"]
+script = ExtResource("1_mg6gl")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.247059, 0.247059, 0.247059, 0.486275)
+
+[node name="Control" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="title" type="Label" parent="Control"]
+layout_mode = 0
+offset_left = 415.0
+offset_top = 39.0
+offset_right = 691.0
+offset_bottom = 89.0
+text = "OPTIONS MENU"
+label_settings = SubResource("LabelSettings_44ccn")
+
+[node name="masterVol" type="Label" parent="Control"]
+layout_mode = 0
+offset_left = 239.0
+offset_top = 160.0
+offset_right = 428.0
+offset_bottom = 191.0
+text = "MASTER VOLUME:"
+label_settings = SubResource("LabelSettings_6knx0")
+
+[node name="masterVolumeSlider" type="HSlider" parent="Control"]
+layout_mode = 0
+offset_left = 231.0
+offset_top = 230.0
+offset_right = 963.0
+offset_bottom = 246.0
+min_value = -30.0
+max_value = 0.0
+tick_count = 50
+
+[node name="Res" type="Label" parent="Control"]
+process_mode = 3
+layout_mode = 0
+offset_left = 236.0
+offset_top = 291.0
+offset_right = 337.0
+offset_bottom = 314.0
+text = "RESOLUTION"
+label_settings = SubResource("LabelSettings_pxn30")
+
+[node name="ItemList" type="ItemList" parent="Control"]
+layout_mode = 0
+offset_left = 241.0
+offset_top = 355.0
+offset_right = 281.0
+offset_bottom = 395.0
+
+[node name="back" type="Button" parent="Control"]
+layout_mode = 0
+offset_left = 34.0
+offset_top = 595.0
+offset_right = 84.0
+offset_bottom = 626.0
+text = "BACK"
+
+[connection signal="value_changed" from="Control/masterVolumeSlider" to="." method="_on_master_volume_slider_value_changed"]
+[connection signal="pressed" from="Control/back" to="." method="_on_back_pressed"]

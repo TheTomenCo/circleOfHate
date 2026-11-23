@@ -17,7 +17,7 @@ func _input(event: InputEvent) -> void:
 	if Input.is_action_just_pressed("pause"):
 		if get_tree().paused:
 			visible = false
-			$"../in_game_options_menu".visible = false
+			$"../options_menu".visible = false
 			get_tree().paused = false
 			Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 		else:
@@ -28,4 +28,4 @@ func _input(event: InputEvent) -> void:
 
 func _on_options_pressed() -> void:
 	$".".visible = false
-	$"../in_game_options_menu".visible = true
+	$"../options_menu".visible = true

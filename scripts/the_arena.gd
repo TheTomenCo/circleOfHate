@@ -5,7 +5,7 @@ var spawnCounter = 0
 
 func _ready() -> void:
 	GlobalBoard.pickupGenPos = $pickupGenerator.global_position
-	$in_game_options_menu.visible = false
+	$options_menu.visible = false
 	$King/iAmAllOfMe.play()
 
 

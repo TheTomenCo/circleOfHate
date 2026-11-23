@@ -1,25 +1,31 @@
 extends CharacterBody2D
-const speed = 100
-const attack_range = 200
-const min_range = 120
-@export var cooldown = 1.5
-@export var Goal: Node = null
-var player: Node2D
-var can_shoot := true
-var distance = global_position.distance_to(player.global_position)
+
+const speed = 80
+const min_range = 500
 
 
-@onready var nav_agent = $NavigationAgent2D #Set up navigation agent
+@export var cooldown := 1.5
+
+
+var player: Node2D = null
+var has_bow := false
+
+@onready var nav_agent = $NavigationAgent2D
 
 func _ready():
-	player = get_tree().get_nodes_in_group("Player")[0] #locates the player
+	player = $"../King" # define player node
+	
 
 func _physics_process(_delta):
-	var player_pos = $"../King".global_position
-	var direction = (player_pos - global_position).normalized()
+	var distance = global_position.distance_to(player.global_position)
+
+	if distance < min_range:
+		velocity = (global_position - player.global_position).normalized() * speed # Move away from player
+	elif distance > min_range:
+		velocity = (player.global_position - global_position).normalized() * speed	#Move towards player
+	else:
+		velocity = Vector2.ZERO #Stay still
 	
-	if global_position.distance_to(player_pos) > 1:
-		velocity = (player.position - position).normalized() * speed 
-			
-		if global_position.distance_to(player_pos) >  min_range and global_position.distance_to(player_pos) < attack_range:
-			shoot()
+	move_and_slide()
+
+		

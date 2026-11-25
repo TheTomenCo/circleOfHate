@@ -39,3 +39,9 @@ func on_transitioned(state: State, new_state: String) -> void:
 	# here we just say that the target state is the state passed by the parameter when we call the-
 	# - function.
 	var target_state = states[new_state]
+	
+	# this block is where the magic happens. we exit the current state, make the current state-
+	# - equal the state we passed into the method and then enter it. THIS is the state machine!
+	current_state.exit()
+	current_state = target_state
+	current_state.enter()

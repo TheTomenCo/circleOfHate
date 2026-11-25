@@ -1,10 +1,10 @@
 extends Node
 
-@onready var player: Node2D = get_tree().get_first_node_in_group("player")
+var player: Node2D
 var pickupGenPos
 var closestEnemyDistance
 var closestEnemyPos
-var playerPos
+var player_pos
 var contestedPoint
 var recentPickUp = false
 var i = 0
@@ -15,3 +15,7 @@ var playerSafe = false
 var playerVerySafe = false
 var enemyClose = false
 var enemyCloseDistance = playerSafeDistance * 1.5 #the names make no sense I know
+
+func _process(_delta: float) -> void:
+	if player:
+		player_pos = player.global_position

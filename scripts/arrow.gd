@@ -1,11 +1,22 @@
 extends Area2D
 
-var speed = 600
-func _ready() -> void:
-	pass
-func _physics_process(delta):
-		position += transform.x * speed * delta
+@export var speed := 400.0
+@export var lifetime := 5.0
 
-func hurtbox_body_entered(kingBox):
-	if kingBox.has_method("take_damage"):
-		kingBox.take_damage()
+var direction := Vector2.ZERO
+
+func _ready():
+	body_entered.connect(_on_body_entered)
+
+	await get_tree().create_timer(lifetime).timeout
+	queue_free()
+
+func _process(delta):
+	position += direction * speed * delta
+
+	if direction != Vector2.ZERO:
+		rotation = direction.angle()
+
+func _on_body_entered(body):
+	if body.name == "King":
+		print("Player hit!")

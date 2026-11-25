@@ -1,23 +1,24 @@
 extends Area2D
 
 @export var speed := 400.0
-@export var lifetime := 5#4.0
+@export var lifetime := 4.0
 
-var direction := Vector2.ZERO
+var direction: Vector2
 
 func _ready():
-	body_entered.connect(hurtbox_body_entered)
+	body_entered.connect(_on_body_entered)
+
+	# Face the direction of travel once
+	rotation = direction.angle()
 
 	await get_tree().create_timer(lifetime).timeout
 	queue_free()
 
-func _process(delta):
-	position += direction * speed * delta
+func _physics_process(delta):
+	global_position += direction * speed * delta
 
-	if direction != Vector2.ZERO:
-		rotation = direction.angle()
+func _on_body_entered(body):
+	if body.name == "King":
+		print("Player hit!")
 
-func hurtbox_body_entered(kingBox):
-	
-	if kingBox.has_method("take_damage"):
-		kingBox.take_damage()
+	queue_free()

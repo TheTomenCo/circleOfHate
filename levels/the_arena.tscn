@@ -105,11 +105,15 @@ region_enabled = true
 region_rect = Rect2(510, 30.0742, 100, 110.864)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Archer"]
-position = Vector2(1, 4)
+position = Vector2(5, -2)
 shape = SubResource("RectangleShape2D_acuco")
 
 [node name="NavigationAgent2D" type="NavigationAgent2D" parent="Archer"]
 
+[node name="ArrowOrigin" type="Marker2D" parent="Archer"]
+position = Vector2(-1, 23)
+
 [node name="Arrow" parent="." instance=ExtResource("10_uypob")]
+position = Vector2(32, 1)
 
 [connection signal="body_entered" from="Swordsman/Hurtbox" to="Swordsman" method="hurtbox_body_entered"]

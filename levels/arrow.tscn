@@ -10,22 +10,25 @@ size = Vector2(74.5, 20)
 size = Vector2(67, 18)
 
 [node name="Arrow" type="Area2D"]
+position = Vector2(130, 40)
 script = ExtResource("1_w34av")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
 texture_filter = 1
-position = Vector2(330.75, 138.625)
-rotation = 0.759218
+position = Vector2(5.00003, -5)
+rotation = -3.21664
 scale = Vector2(0.145312, 0.147656)
 texture = ExtResource("2_wpina")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-position = Vector2(334.75, 140)
+position = Vector2(0, -2)
+rotation = -0.802851
 shape = SubResource("RectangleShape2D_ls6x1")
 
 [node name="Hurtbox" type="Area2D" parent="."]
-position = Vector2(332, 139)
+position = Vector2(6, 7)
 
 [node name="area" type="CollisionShape2D" parent="Hurtbox"]
-position = Vector2(6.5, -1)
+position = Vector2(-7, -7)
+rotation = -0.863938
 shape = SubResource("RectangleShape2D_yexm5")

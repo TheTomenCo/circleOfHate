@@ -1,59 +1,7 @@
-[gd_scene load_steps=9 format=3 uid="uid://80xrvgmvahkm"]
+[gd_scene load_steps=2 format=3 uid="uid://80xrvgmvahkm"]
 
 [ext_resource type="Script" path="res://scripts/playground.gd" id="1_wb80t"]
-[ext_resource type="Script" path="res://scripts/archer.gd" id="2_8dv73"]
-[ext_resource type="Texture2D" uid="uid://c8mhdojrr7qyh" path="res://assets/art/characters/Archer_Green/Archer_Green_Archer_Front.png" id="3_yv1vc"]
-[ext_resource type="Texture2D" uid="uid://b6yo2461f83pd" path="res://assets/art/weapons/Arrow.png" id="5_wil3b"]
-
-[sub_resource type="CircleShape2D" id="CircleShape2D_w5iww"]
-radius = 18.0
-
-[sub_resource type="SpriteFrames" id="SpriteFrames_hbqbs"]
-
-[sub_resource type="GDScript" id="GDScript_eg1sa"]
-script/source = "extends Area2D
-
-var speed = 600
-
-func _physics_process(delta):
-	position += transform.x * speed * delta
-"
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_xcc07"]
-size = Vector2(36.5, 7)
 
 [node name="Playground" type="Node2D"]
 position = Vector2(12, -10)
 script = ExtResource("1_wb80t")
-
-[node name="archer" type="CharacterBody2D" parent="."]
-script = ExtResource("2_8dv73")
-
-[node name="Sprite2D" type="Sprite2D" parent="archer"]
-texture_filter = 1
-position = Vector2(30, -39)
-scale = Vector2(0.559603, 0.625)
-texture = ExtResource("3_yv1vc")
-region_enabled = true
-region_rect = Rect2(489, 0, 151, 160)
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="archer"]
-position = Vector2(29, -10)
-shape = SubResource("CircleShape2D_w5iww")
-
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="archer"]
-sprite_frames = SubResource("SpriteFrames_hbqbs")
-
-[node name="arrow" type="Area2D" parent="."]
-script = SubResource("GDScript_eg1sa")
-
-[node name="Sprite2D" type="Sprite2D" parent="arrow"]
-texture_filter = 1
-position = Vector2(128, -63)
-rotation = 0.834267
-scale = Vector2(0.0804913, 0.090107)
-texture = ExtResource("5_wil3b")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="arrow"]
-position = Vector2(129.75, -64.5)
-shape = SubResource("RectangleShape2D_xcc07")

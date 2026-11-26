@@ -15,7 +15,7 @@ compatibility/default_parent_skeleton_in_mesh_instance_3d=true
 [application]
 
 config/name="circleOfHate"
-run/main_scene="res://levels/the_arena.tscn"
+run/main_scene="res://levels/menuBacking.tscn"
 config/features=PackedStringArray("4.3", "Forward Plus")
 config/icon="res://icon.svg"
 
@@ -25,6 +25,7 @@ BowPickup="*res://scripts/bow_pickup.gd"
 MacePickup="*res://scripts/mace_pickup.gd"
 SwordPickup="*res://scripts/sword_pickup.gd"
 GlobalBoard="*res://global_board.gd"
+PickupStates="*res://scripts/pickupStates/pickup_states.gd"
 
 [input]
 

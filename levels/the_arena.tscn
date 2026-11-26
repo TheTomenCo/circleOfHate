@@ -27,12 +27,6 @@ size = Vector2(122, 122)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_acuco"]
 size = Vector2(100, 109)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_ls6x1"]
-size = Vector2(74.5, 20)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_yexm5"]
-size = Vector2(67, 18)
-
 [node name="theArena" type="Node2D"]
 script = ExtResource("1_pvthl")
 
@@ -118,31 +112,16 @@ region_enabled = true
 region_rect = Rect2(510, 30.0742, 100, 110.864)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Archer"]
-position = Vector2(1, 4)
+position = Vector2(5, -2)
 shape = SubResource("RectangleShape2D_acuco")
 
 [node name="NavigationAgent2D" type="NavigationAgent2D" parent="Archer"]
 
-[node name="Arrow" type="Area2D" parent="."]
-script = ExtResource("10_dbd1m")
+[node name="ArrowOrigin" type="Marker2D" parent="Archer"]
+position = Vector2(-1, 23)
 
-[node name="Sprite2D" type="Sprite2D" parent="Arrow"]
-texture_filter = 1
-position = Vector2(330.75, 138.625)
-rotation = 0.759218
-scale = Vector2(0.145312, 0.147656)
-texture = ExtResource("10_od73m")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Arrow"]
-position = Vector2(334.75, 140)
-shape = SubResource("RectangleShape2D_ls6x1")
-
-[node name="Hurtbox" type="Area2D" parent="Arrow"]
-position = Vector2(332, 139)
-
-[node name="area" type="CollisionShape2D" parent="Arrow/Hurtbox"]
-position = Vector2(6.5, -1)
-shape = SubResource("RectangleShape2D_yexm5")
+[node name="Arrow" parent="." instance=ExtResource("10_uypob")]
+position = Vector2(32, 1)
 
 [node name="options_menu" parent="." instance=ExtResource("12_m4201")]
 process_mode = 3

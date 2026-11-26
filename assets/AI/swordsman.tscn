@@ -1,0 +1,45 @@
+[gd_scene load_steps=8 format=3 uid="uid://cogj18hsgnln7"]
+
+[ext_resource type="Script" path="res://scripts/swordsman.gd" id="1_dfck3"]
+[ext_resource type="Texture2D" uid="uid://bmyunr5jedfuy" path="res://textures/m64Grass.jpg" id="2_6iyn5"]
+[ext_resource type="Script" path="res://assets/AI/default_state.gd" id="4_lmw7y"]
+[ext_resource type="Script" path="res://assets/AI/chase_state.gd" id="5_wvea6"]
+[ext_resource type="Script" path="res://assets/AI/attack_state.gd" id="6_cxkds"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jaiio"]
+size = Vector2(116, 116)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_id57j"]
+size = Vector2(122, 122)
+
+[node name="Swordsman" type="CharacterBody2D"]
+position = Vector2(700, 300)
+script = ExtResource("1_dfck3")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(0.261186, 0.261186)
+texture = ExtResource("2_6iyn5")
+
+[node name="Hitbox" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_jaiio")
+
+[node name="Hurtbox" type="Area2D" parent="."]
+
+[node name="area" type="CollisionShape2D" parent="Hurtbox"]
+shape = SubResource("RectangleShape2D_id57j")
+
+[node name="NavigationAgent2D" type="NavigationAgent2D" parent="."]
+debug_enabled = true
+
+[node name="StateMachine" type="Node" parent="."]
+
+[node name="Idle" type="Node" parent="StateMachine"]
+script = ExtResource("4_lmw7y")
+
+[node name="Chase" type="Node" parent="StateMachine"]
+script = ExtResource("5_wvea6")
+
+[node name="Attack" type="Node" parent="StateMachine"]
+script = ExtResource("6_cxkds")
+
+[connection signal="body_entered" from="Hurtbox" to="." method="hurtbox_body_entered"]

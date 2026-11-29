@@ -1,10 +1,11 @@
-[gd_scene load_steps=8 format=3 uid="uid://cogj18hsgnln7"]
+[gd_scene load_steps=9 format=3 uid="uid://cogj18hsgnln7"]
 
-[ext_resource type="Script" path="res://scripts/swordsman.gd" id="1_dfck3"]
+[ext_resource type="Script" path="res://assets/scenes/Enemies/swordsman.gd" id="1_dfck3"]
 [ext_resource type="Texture2D" uid="uid://bmyunr5jedfuy" path="res://textures/m64Grass.jpg" id="2_6iyn5"]
-[ext_resource type="Script" path="res://assets/AI/default_state.gd" id="4_lmw7y"]
-[ext_resource type="Script" path="res://assets/AI/chase_state.gd" id="5_wvea6"]
-[ext_resource type="Script" path="res://assets/AI/attack_state.gd" id="6_cxkds"]
+[ext_resource type="Script" path="res://assets/scenes/Enemies/stateMachine.gd" id="3_tnupp"]
+[ext_resource type="Script" path="res://assets/scenes/Enemies/default_state.gd" id="4_lmw7y"]
+[ext_resource type="Script" path="res://assets/scenes/Enemies/chase_state.gd" id="5_wvea6"]
+[ext_resource type="Script" path="res://assets/scenes/Enemies/attack_state.gd" id="6_cxkds"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_jaiio"]
 size = Vector2(116, 116)
@@ -32,6 +33,7 @@ shape = SubResource("RectangleShape2D_id57j")
 debug_enabled = true
 
 [node name="StateMachine" type="Node" parent="."]
+script = ExtResource("3_tnupp")
 
 [node name="Idle" type="Node" parent="StateMachine"]
 script = ExtResource("4_lmw7y")

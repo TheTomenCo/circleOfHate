@@ -16,9 +16,13 @@ var maceAdded = false
 @onready var mPickup = mace.instantiate()
 @onready var bPickup = bow.instantiate()
 
+<<<<<<< Updated upstream
 func _process(delta: float) -> void:
-	GlobalBoard.contestedPoint = (GlobalBoard.playerPos + GlobalBoard.closestEnemyPos) / 2
+	GlobalBoard.contestedPoint = (GlobalBoard.player_pos + GlobalBoard.closestEnemyPos) / 2
 	
+=======
+func _process(delta: float) -> void:	
+>>>>>>> Stashed changes
 	if GlobalBoard.recentPickUp == true:
 		if GlobalBoard.i < recentWeaponChangeTime:
 			GlobalBoard.i += 1

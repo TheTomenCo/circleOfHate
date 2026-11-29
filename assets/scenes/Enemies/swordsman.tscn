@@ -1,4 +1,4 @@
-[gd_scene load_steps=9 format=3 uid="uid://dp2g3ft28vave"]
+[gd_scene load_steps=11 format=3 uid="uid://dp2g3ft28vave"]
 
 [ext_resource type="Script" path="res://assets/scenes/Enemies/swordsman.gd" id="1_l8dis"]
 [ext_resource type="Texture2D" uid="uid://bmyunr5jedfuy" path="res://textures/m64Grass.jpg" id="2_sj0rg"]
@@ -6,6 +6,8 @@
 [ext_resource type="Script" path="res://assets/scenes/Enemies/default_state.gd" id="4_jexxr"]
 [ext_resource type="Script" path="res://assets/scenes/Enemies/chase_state.gd" id="5_7rw7v"]
 [ext_resource type="Script" path="res://assets/scenes/Enemies/attack_state.gd" id="6_2km77"]
+[ext_resource type="Script" path="res://assets/scenes/Enemies/back_up.gd" id="7_1yg61"]
+[ext_resource type="Script" path="res://assets/scenes/Enemies/overcrowded.gd" id="8_2ldwr"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_jaiio"]
 size = Vector2(116, 116)
@@ -43,5 +45,11 @@ script = ExtResource("5_7rw7v")
 
 [node name="Attack" type="Node" parent="StateMachine"]
 script = ExtResource("6_2km77")
+
+[node name="BackUp" type="Node" parent="StateMachine"]
+script = ExtResource("7_1yg61")
+
+[node name="Overcrowded" type="Node" parent="StateMachine"]
+script = ExtResource("8_2ldwr")
 
 [connection signal="body_entered" from="Hurtbox" to="." method="hurtbox_body_entered"]

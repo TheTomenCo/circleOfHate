@@ -1,7 +1,8 @@
-[gd_scene load_steps=4 format=3 uid="uid://dt7vp2dgg6kxw"]
+[gd_scene load_steps=5 format=3 uid="uid://dt7vp2dgg6kxw"]
 
 [ext_resource type="Texture2D" uid="uid://d3owppa2j8s4v" path="res://assets/art/weapons/Mace.png" id="1_6ciur"]
 [ext_resource type="Script" path="res://scripts/mace_pickup.gd" id="2_1ybvj"]
+[ext_resource type="AudioStream" uid="uid://de25cvrgnvxga" path="res://assets/audio/macePickupSFX.mp3" id="3_4ur1m"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_ivyct"]
 radius = 227.669
@@ -16,5 +17,9 @@ script = ExtResource("2_1ybvj")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="pickupRange"]
 shape = SubResource("CircleShape2D_ivyct")
+
+[node name="pickupSFX" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("3_4ur1m")
+volume_db = 8.185
 
 [connection signal="body_entered" from="pickupRange" to="." method="_on_pickup_range_body_entered"]

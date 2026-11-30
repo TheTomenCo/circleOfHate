@@ -1,6 +1,7 @@
 extends CharacterBody2D
 const speed = 100
 
+
 func _ready() -> void:
 	GlobalBoard.closestEnemyPos = $".".global_position
 

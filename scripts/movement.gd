@@ -15,6 +15,7 @@ func _ready() -> void:
 	# Modulate is how you access color tint for rgb or a for alpha, which we use here for opacity.
 	$activeWeapon/indicator.modulate.a = 0.5
 	$playerAnimation.play()
+	GlobalBoard.playerHP = health
 	
 	# Hides mouse for more visual engagement.
 	Input.set_mouse_mode(Input.MOUSE_MODE_HIDDEN)
@@ -22,6 +23,7 @@ func _ready() -> void:
 
 func _physics_process(delta: float) -> void:
 	GlobalBoard.playerPos = $".".global_position
+	GlobalBoard.playerHP = health
 	#variables read from the global script [weapon]_pickup.gd
 	#could be better done with a switch case and default of all !visible
 	if MacePickup.macePickedUp:
@@ -86,12 +88,14 @@ func _process(delta: float) -> void:
 	
 	# Option to reload scene when hp is 0.
 	if health == 0 && Input.is_action_pressed("ui_accept"):
+			$healthbar/respawnText.visible = false
 			get_tree().reload_current_scene()
 
 func take_damage(amount: int = 1) -> void:
 	health = max(health - amount, 0)
 	update_hearts()
 	if health == 0:
+		$healthbar/respawnText.visible = true
 		print("Press [Space] to restart")
 
 func update_hearts() -> void:

@@ -3,4 +3,5 @@
 [ext_resource type="Script" path="res://scripts/playground.gd" id="1_wb80t"]
 
 [node name="Playground" type="Node2D"]
+position = Vector2(12, -10)
 script = ExtResource("1_wb80t")

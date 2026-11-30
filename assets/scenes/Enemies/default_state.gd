@@ -15,3 +15,7 @@ func physics_update(_delta: float) -> void:
 
 	if distance < 200:
 		transitioned.emit(self, "Chase")
+	
+	if distance < 50:
+		transitioned.emit(self, "BackUp")
+    

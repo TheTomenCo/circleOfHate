@@ -1,7 +1,16 @@
-[gd_scene load_steps=2 format=3 uid="uid://p2s4ewc3xgu8"]
+[gd_scene load_steps=3 format=3 uid="uid://p2s4ewc3xgu8"]
 
 [ext_resource type="Texture2D" uid="uid://d3owppa2j8s4v" path="res://assets/art/weapons/Mace.png" id="1_7xyv5"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_h67qx"]
+size = Vector2(168.392, 168.392)
 
 [node name="mace" type="Sprite2D"]
 rotation = -0.785398
 texture = ExtResource("1_7xyv5")
+
+[node name="Hitbox" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox"]
+position = Vector2(74.1959, -74.196)
+shape = SubResource("RectangleShape2D_h67qx")

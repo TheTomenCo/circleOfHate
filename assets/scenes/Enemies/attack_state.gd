@@ -1,4 +1,5 @@
 extends State
+@onready var swordsman =  $"../.."
 
 func enter() -> void:	
 	print("Switched to Attack")
@@ -9,5 +10,5 @@ func physics_update(_delta: float) -> void:
 	
 	# print(distance)
 	
-	if distance < 300:
+	if distance > 200:
 		transitioned.emit(self, "Chase")

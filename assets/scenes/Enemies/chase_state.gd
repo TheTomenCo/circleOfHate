@@ -12,6 +12,12 @@ func physics_update(_delta: float) -> void:
 	if distance < 200:
 		$"../..".velocity = direction * GlobalBoard.speed
 		
+	if $"../..".health <= 0:
+		transitioned.emit(self, "Death")
+	
 	if distance > 200:
 		transitioned.emit(self, "Default")
+		
+	if distance < 100:
+		transitioned.emit(self, "Attack")
 		

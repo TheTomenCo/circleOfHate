@@ -235,3 +235,7 @@ layout_mode = 2
 position = Vector2(19, 18)
 scale = Vector2(0.1, 0.1)
 texture = ExtResource("12_cbunl")
+
+[node name="I-Frames Timer" type="Timer" parent="."]
+one_shot = true
+autostart = true

@@ -97,8 +97,11 @@ shape = SubResource("RectangleShape2D_r0h0x")
 scale = Vector2(20, 20)
 mesh = SubResource("BoxMesh_b4hbg")
 
-[node name="pickupGenerator" parent="." instance=ExtResource("5_acwi0")]
+[node name="pickupGenerator" parent="." node_paths=PackedStringArray("pickupGenerator", "player", "closestEnemy") instance=ExtResource("5_acwi0")]
 position = Vector2(266, 549)
+pickupGenerator = NodePath(".")
+player = NodePath("../King")
+closestEnemy = NodePath("../Swordsman")
 
 [node name="Archer" type="CharacterBody2D" parent="."]
 position = Vector2(253, 141)

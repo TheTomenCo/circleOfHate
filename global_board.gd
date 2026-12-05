@@ -1,16 +1,17 @@
 extends Node
 
 var player: Node2D
-var pickupGenPos
-var closestEnemyDistance
+var playerHP
+@onready var pickupGenPos = Vector2(0,0)
+@onready var closestEnemyDistance
 var closestEnemyPos
 var player_pos
 var contestedPoint
 var recentPickUp = false
 var i = 0
 var speed = 100
-var playerSafeDistance = 550
-var playerVerySafeDistance = (playerSafeDistance) * 2
+var playerSafeDistance = 201
+var playerVerySafeDistance = (playerSafeDistance) * 3
 var playerSafe = false
 var playerVerySafe = false
 var enemyClose = false

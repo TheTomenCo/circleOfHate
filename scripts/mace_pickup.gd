@@ -27,4 +27,5 @@ func _process(delta: float) -> void:
 func _on_pickup_range_body_entered(body: Node2D) -> void:
 	MacePickup.macePickedUp = true
 	$".".visible = false
+	$pickupSFX.play()
 	print_debug("mace pickup triggered")

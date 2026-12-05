@@ -1,6 +1,13 @@
-[gd_scene load_steps=3 format=3 uid="uid://ba2om44ot3o1o"]
+[gd_scene load_steps=10 format=3 uid="uid://ba2om44ot3o1o"]
 
 [ext_resource type="Script" path="res://scripts/pickup_generator.gd" id="1_ukd7b"]
+[ext_resource type="Script" path="res://scripts/pickupStates/StateClass.gd" id="2_xk75l"]
+[ext_resource type="Script" path="res://scripts/pickupStates/StateMachine.gd" id="3_hf51v"]
+[ext_resource type="Script" path="res://scripts/pickupStates/idle.gd" id="4_5jdcc"]
+[ext_resource type="Script" path="res://scripts/pickupStates/contested.gd" id="5_0gouk"]
+[ext_resource type="Script" path="res://scripts/pickupStates/close.gd" id="6_bl2d7"]
+[ext_resource type="Script" path="res://scripts/pickupStates/safe.gd" id="7_cewcu"]
+[ext_resource type="Texture2D" uid="uid://cebkcogrnqd4r" path="res://assets/art/m64Sky.jpg" id="8_rqq1a"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_gmpl2"]
 
@@ -18,4 +25,33 @@ wait_time = 2.0
 one_shot = true
 autostart = true
 
+[node name="spawnCooldown" type="Timer" parent="."]
+wait_time = 2.0
+one_shot = true
+
+[node name="StateClass" type="Node" parent="."]
+script = ExtResource("2_xk75l")
+
+[node name="stateMachine" type="Node" parent="." node_paths=PackedStringArray("initial_state")]
+script = ExtResource("3_hf51v")
+initial_state = NodePath("idle")
+
+[node name="idle" type="Node" parent="stateMachine"]
+script = ExtResource("4_5jdcc")
+
+[node name="contested" type="Node" parent="stateMachine"]
+script = ExtResource("5_0gouk")
+
+[node name="close" type="Node" parent="stateMachine"]
+script = ExtResource("6_bl2d7")
+
+[node name="safe" type="Node" parent="stateMachine"]
+script = ExtResource("7_cewcu")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+visible = false
+scale = Vector2(0.324364, 0.330717)
+texture = ExtResource("8_rqq1a")
+
 [connection signal="timeout" from="spawnTimer" to="." method="_on_spawn_timer_timeout"]
+[connection signal="timeout" from="spawnCooldown" to="." method="_on_spawn_cooldown_timeout"]

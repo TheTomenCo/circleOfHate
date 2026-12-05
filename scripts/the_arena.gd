@@ -1,10 +1,8 @@
-extends Node2D
+class_name arena_level extends Node2D
 
 var spawnCounter = 0
 
-
 func _ready() -> void:
-	GlobalBoard.pickupGenPos = $pickupGenerator.global_position
 	$options_menu.visible = false
 	$King/iAmAllOfMe.play()
 

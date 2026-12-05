@@ -1,7 +1,8 @@
-[gd_scene load_steps=4 format=3 uid="uid://cs3ok6bjuxtdq"]
+[gd_scene load_steps=5 format=3 uid="uid://cs3ok6bjuxtdq"]
 
 [ext_resource type="Texture2D" uid="uid://b57blc0tmi30d" path="res://assets/art/weapons/Bow.png" id="1_yoa2t"]
 [ext_resource type="Script" path="res://scripts/bow_pickup.gd" id="2_ftfxs"]
+[ext_resource type="AudioStream" uid="uid://b5klqefsisavv" path="res://assets/audio/bowPickupSFX.mp3" id="3_er2ca"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_hneuf"]
 radius = 216.749
@@ -16,5 +17,8 @@ script = ExtResource("2_ftfxs")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="pickupRange"]
 shape = SubResource("CircleShape2D_hneuf")
+
+[node name="pickupSFX" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("3_er2ca")
 
 [connection signal="body_entered" from="pickupRange" to="." method="_on_pickup_range_body_entered"]

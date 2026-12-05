@@ -12,6 +12,8 @@ var health = 4
 ]
 
 func _ready() -> void:
+	# needed to set itself as player when it spawns for other objects to get its global position
+	GlobalBoard.player = self
 	# Modulate is how you access color tint for rgb or a for alpha, which we use here for opacity.
 	$activeWeapon/indicator.modulate.a = 0.5
 	$playerAnimation.play()
@@ -19,7 +21,6 @@ func _ready() -> void:
 	
 	# Hides mouse for more visual engagement.
 	Input.set_mouse_mode(Input.MOUSE_MODE_HIDDEN)
-	GlobalBoard.playerPos = $".".global_position
 
 func _physics_process(delta: float) -> void:
 	GlobalBoard.playerPos = $".".global_position
@@ -31,7 +32,7 @@ func _physics_process(delta: float) -> void:
 		$activeWeapon/bow.visible = false
 		$activeWeapon/sword.visible = false
 		$activeWeapon/indicator.visible = false
-	if  SwordPickup.swordPickedUp:
+	if SwordPickup.swordPickedUp:
 		$activeWeapon/sword.visible = true
 		$activeWeapon/bow.visible = false
 		$activeWeapon/mace.visible = false
@@ -74,7 +75,6 @@ func _physics_process(delta: float) -> void:
 	#TEST
 	#print_debug(GlobalBoard.playerPos)
 	
-	
 	move_and_slide()
 
 
@@ -84,12 +84,15 @@ func _process(delta: float) -> void:
 	# shows an indicator if you have no weapon.
 	if $activeWeapon/bow.visible == false and $activeWeapon/sword.visible == false and $activeWeapon/mace.visible == false:
 		$activeWeapon/indicator.rotation = (mouse_pos - global_position).angle()
+		
 	$activeWeapon.rotation = (mouse_pos - global_position).angle()
 	
 	# Option to reload scene when hp is 0.
 	if health == 0 && Input.is_action_pressed("ui_accept"):
-			$healthbar/respawnText.visible = false
-			get_tree().reload_current_scene()
+		BowPickup.bowPickedUp = false
+		SwordPickup.swordPickedUp = false
+		MacePickup.macePickedUp = false
+		get_tree().change_scene_to_file("res://levels/the_arena.tscn")
 
 func take_damage(amount: int = 1) -> void:
 	health = max(health - amount, 0)

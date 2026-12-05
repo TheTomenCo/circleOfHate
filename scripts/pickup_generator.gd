@@ -45,6 +45,8 @@ func _process(delta: float) -> void:
 	#if $spawnTimer.time_left == 0 and !GlobalBoard.recentPickUp and !GlobalBoard.playerSafe and !maceAdded:
 		#addMace()
 		#print_debug("mace spawned")
+	#GlobalBoard.contestedPoint = (GlobalBoard.player_pos + GlobalBoard.closestEnemyPos) / 2
+
   
 #changed to node based FSM
   #state set

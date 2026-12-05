@@ -1,0 +1,59 @@
+[gd_scene load_steps=12 format=3 uid="uid://dp2g3ft28vave"]
+
+[ext_resource type="Script" path="res://assets/scenes/Enemies/swordsman.gd" id="1_l8dis"]
+[ext_resource type="Texture2D" uid="uid://bmyunr5jedfuy" path="res://textures/m64Grass.jpg" id="2_sj0rg"]
+[ext_resource type="Script" path="res://assets/scenes/Enemies/stateMachine.gd" id="3_8q3hv"]
+[ext_resource type="Script" path="res://assets/scenes/Enemies/default_state.gd" id="4_jexxr"]
+[ext_resource type="Script" path="res://assets/scenes/Enemies/chase_state.gd" id="5_7rw7v"]
+[ext_resource type="Script" path="res://assets/scenes/Enemies/attack_state.gd" id="6_2km77"]
+[ext_resource type="Script" path="res://assets/scenes/Enemies/back_up.gd" id="7_1yg61"]
+[ext_resource type="Script" path="res://assets/scenes/Enemies/overcrowded.gd" id="8_2ldwr"]
+[ext_resource type="Script" path="res://assets/scenes/Enemies/death.gd" id="9_a4u3e"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jaiio"]
+size = Vector2(116, 116)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_id57j"]
+size = Vector2(122, 122)
+
+[node name="Swordsman" type="CharacterBody2D"]
+position = Vector2(700, 300)
+script = ExtResource("1_l8dis")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(0.261186, 0.261186)
+texture = ExtResource("2_sj0rg")
+
+[node name="Hitbox" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_jaiio")
+
+[node name="Hurtbox" type="Area2D" parent="."]
+
+[node name="area" type="CollisionShape2D" parent="Hurtbox"]
+shape = SubResource("RectangleShape2D_id57j")
+
+[node name="NavigationAgent2D" type="NavigationAgent2D" parent="."]
+debug_enabled = true
+
+[node name="StateMachine" type="Node" parent="."]
+script = ExtResource("3_8q3hv")
+
+[node name="Default" type="Node" parent="StateMachine"]
+script = ExtResource("4_jexxr")
+
+[node name="Chase" type="Node" parent="StateMachine"]
+script = ExtResource("5_7rw7v")
+
+[node name="Attack" type="Node" parent="StateMachine"]
+script = ExtResource("6_2km77")
+
+[node name="BackUp" type="Node" parent="StateMachine"]
+script = ExtResource("7_1yg61")
+
+[node name="Overcrowded" type="Node" parent="StateMachine"]
+script = ExtResource("8_2ldwr")
+
+[node name="Death" type="Node" parent="StateMachine"]
+script = ExtResource("9_a4u3e")
+
+[connection signal="body_entered" from="Hurtbox" to="." method="hurtbox_body_entered"]

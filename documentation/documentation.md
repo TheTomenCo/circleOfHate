@@ -101,7 +101,7 @@ hearts[place].visible = place < health
 As you can see we access the visibility of a certain heart in the hearts array by using the for loop variable "place" so that every time it runs through it checks if place is less than health and if it is not then the visibility of that heart is false.
 
 ---
-## Documenting
+## Documenting.
 
 ### Flowcharts
 Use [Draw.io](https://app.diagrams.net/) to make a flowchart.

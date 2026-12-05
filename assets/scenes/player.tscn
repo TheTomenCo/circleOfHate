@@ -249,3 +249,6 @@ offset_right = 96.5
 grow_horizontal = 2
 grow_vertical = 0
 text = "Press [Space] to respawn"
+[node name="I-Frames Timer" type="Timer" parent="."]
+one_shot = true
+autostart = true
